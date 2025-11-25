@@ -11,13 +11,29 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:serverpod_client/serverpod_client.dart' as _i1;
 import 'dart:async' as _i2;
+import 'package:db_demo2_client/src/protocol/model/curd/company.dart' as _i3;
 import 'package:db_demo2_client/src/protocol/model/one2many/employee.dart'
-    as _i3;
-import 'package:db_demo2_client/src/protocol/model/v1/address.dart' as _i4;
-import 'package:db_demo2_client/src/protocol/model/v1/user.dart' as _i5;
-import 'package:db_demo2_client/src/protocol/model/v2/user2.dart' as _i6;
-import 'package:db_demo2_client/src/protocol/greeting.dart' as _i7;
-import 'protocol.dart' as _i8;
+    as _i4;
+import 'package:db_demo2_client/src/protocol/model/v1/address.dart' as _i5;
+import 'package:db_demo2_client/src/protocol/model/v1/user.dart' as _i6;
+import 'package:db_demo2_client/src/protocol/model/v2/user2.dart' as _i7;
+import 'package:db_demo2_client/src/protocol/greeting.dart' as _i8;
+import 'protocol.dart' as _i9;
+
+/// {@category Endpoint}
+class EndpointCompany4 extends _i1.EndpointRef {
+  EndpointCompany4(_i1.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'company4';
+
+  _i2.Future<_i3.Company4> insertRow(String name) =>
+      caller.callServerEndpoint<_i3.Company4>(
+        'company4',
+        'insertRow',
+        {'name': name},
+      );
+}
 
 /// {@category Endpoint}
 class EndpointEmployee extends _i1.EndpointRef {
@@ -26,11 +42,11 @@ class EndpointEmployee extends _i1.EndpointRef {
   @override
   String get name => 'employee';
 
-  _i2.Future<_i3.Employee> insert(
+  _i2.Future<_i4.Employee> insert(
     String name, {
     int? companyId,
   }) =>
-      caller.callServerEndpoint<_i3.Employee>(
+      caller.callServerEndpoint<_i4.Employee>(
         'employee',
         'insert',
         {
@@ -47,15 +63,15 @@ class EndpointAddress extends _i1.EndpointRef {
   @override
   String get name => 'address';
 
-  _i2.Future<_i4.Address> insert(String street) =>
-      caller.callServerEndpoint<_i4.Address>(
+  _i2.Future<_i5.Address> insert(String street) =>
+      caller.callServerEndpoint<_i5.Address>(
         'address',
         'insert',
         {'street': street},
       );
 
-  _i2.Future<List<_i4.Address>> find() =>
-      caller.callServerEndpoint<List<_i4.Address>>(
+  _i2.Future<List<_i5.Address>> find() =>
+      caller.callServerEndpoint<List<_i5.Address>>(
         'address',
         'find',
         {},
@@ -69,8 +85,8 @@ class EndpointUser extends _i1.EndpointRef {
   @override
   String get name => 'user';
 
-  _i2.Future<_i5.User> insert(int addressId) =>
-      caller.callServerEndpoint<_i5.User>(
+  _i2.Future<_i6.User> insert(int addressId) =>
+      caller.callServerEndpoint<_i6.User>(
         'user',
         'insert',
         {'addressId': addressId},
@@ -84,15 +100,15 @@ class EndpointUser2 extends _i1.EndpointRef {
   @override
   String get name => 'user2';
 
-  _i2.Future<_i6.User2> insert(int addressId) =>
-      caller.callServerEndpoint<_i6.User2>(
+  _i2.Future<_i7.User2> insert(int addressId) =>
+      caller.callServerEndpoint<_i7.User2>(
         'user2',
         'insert',
         {'addressId': addressId},
       );
 
-  _i2.Future<_i6.User2?> find(int userId) =>
-      caller.callServerEndpoint<_i6.User2?>(
+  _i2.Future<_i7.User2?> find(int userId) =>
+      caller.callServerEndpoint<_i7.User2?>(
         'user2',
         'find',
         {'userId': userId},
@@ -109,8 +125,8 @@ class EndpointGreeting extends _i1.EndpointRef {
   String get name => 'greeting';
 
   /// Returns a personalized greeting message: "Hello {name}".
-  _i2.Future<_i7.Greeting> hello(String name) =>
-      caller.callServerEndpoint<_i7.Greeting>(
+  _i2.Future<_i8.Greeting> hello(String name) =>
+      caller.callServerEndpoint<_i8.Greeting>(
         'greeting',
         'hello',
         {'name': name},
@@ -133,7 +149,7 @@ class Client extends _i1.ServerpodClientShared {
     bool? disconnectStreamsOnLostInternetConnection,
   }) : super(
           host,
-          _i8.Protocol(),
+          _i9.Protocol(),
           securityContext: securityContext,
           authenticationKeyManager: authenticationKeyManager,
           streamingConnectionTimeout: streamingConnectionTimeout,
@@ -143,12 +159,15 @@ class Client extends _i1.ServerpodClientShared {
           disconnectStreamsOnLostInternetConnection:
               disconnectStreamsOnLostInternetConnection,
         ) {
+    company4 = EndpointCompany4(this);
     employee = EndpointEmployee(this);
     address = EndpointAddress(this);
     user = EndpointUser(this);
     user2 = EndpointUser2(this);
     greeting = EndpointGreeting(this);
   }
+
+  late final EndpointCompany4 company4;
 
   late final EndpointEmployee employee;
 
@@ -162,6 +181,7 @@ class Client extends _i1.ServerpodClientShared {
 
   @override
   Map<String, _i1.EndpointRef> get endpointRefLookup => {
+        'company4': company4,
         'employee': employee,
         'address': address,
         'user': user,

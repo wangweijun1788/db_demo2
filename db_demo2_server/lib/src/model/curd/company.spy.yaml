@@ -1,0 +1,4 @@
+class: Company4
+table: company4
+fields:
+  name: String
