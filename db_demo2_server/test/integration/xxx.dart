@@ -1,4 +1,6 @@
-void testFunc() {}
+void testFunc() {
+
+}
 
 void main() {
   testFunc();

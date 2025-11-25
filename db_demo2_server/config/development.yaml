@@ -35,6 +35,8 @@ database:
   user: postgres
   #requireSsl: true # defaults to false
   #isUnixSocket: true # defaults to false
+  logQueries: true
+  logSlowQueries: true
 
 # This is the setup for Redis.
 redis:

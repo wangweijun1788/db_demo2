@@ -11,11 +11,12 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:serverpod/serverpod.dart' as _i1;
 import '../endpoints/curd/company4_endpoint.dart' as _i2;
-import '../endpoints/one2many/employee_endpoint.dart' as _i3;
-import '../endpoints/v1/address_endpoint.dart' as _i4;
-import '../endpoints/v1/user_endpoint.dart' as _i5;
-import '../endpoints/v2/user2_endpoint.dart' as _i6;
-import '../greeting_endpoint.dart' as _i7;
+import '../endpoints/curd/user2_endpoint.dart' as _i3;
+import '../endpoints/one2many/employee_endpoint.dart' as _i4;
+import '../endpoints/v1/address_endpoint.dart' as _i5;
+import '../endpoints/v1/user_endpoint.dart' as _i6;
+import '../endpoints/v2/user2_endpoint.dart' as _i7;
+import '../greeting_endpoint.dart' as _i8;
 
 class Endpoints extends _i1.EndpointDispatch {
   @override
@@ -27,31 +28,37 @@ class Endpoints extends _i1.EndpointDispatch {
           'company4',
           null,
         ),
-      'employee': _i3.EmployeeEndpoint()
+      'user2EndPoint': _i3.User2EndPoint()
+        ..initialize(
+          server,
+          'user2EndPoint',
+          null,
+        ),
+      'employee': _i4.EmployeeEndpoint()
         ..initialize(
           server,
           'employee',
           null,
         ),
-      'address': _i4.AddressEndpoint()
+      'address': _i5.AddressEndpoint()
         ..initialize(
           server,
           'address',
           null,
         ),
-      'user': _i5.UserEndpoint()
+      'user': _i6.UserEndpoint()
         ..initialize(
           server,
           'user',
           null,
         ),
-      'user2': _i6.User2Endpoint()
+      'user2': _i7.User2Endpoint()
         ..initialize(
           server,
           'user2',
           null,
         ),
-      'greeting': _i7.GreetingEndpoint()
+      'greeting': _i8.GreetingEndpoint()
         ..initialize(
           server,
           'greeting',
@@ -151,6 +158,31 @@ class Endpoints extends _i1.EndpointDispatch {
         ),
       },
     );
+    connectors['user2EndPoint'] = _i1.EndpointConnector(
+      name: 'user2EndPoint',
+      endpoint: endpoints['user2EndPoint']!,
+      methodConnectors: {
+        'find': _i1.MethodConnector(
+          name: 'find',
+          params: {},
+          call: (
+            _i1.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['user2EndPoint'] as _i3.User2EndPoint).find(session),
+        ),
+        'findAndIncludeAddress': _i1.MethodConnector(
+          name: 'findAndIncludeAddress',
+          params: {},
+          call: (
+            _i1.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['user2EndPoint'] as _i3.User2EndPoint)
+                  .findAndIncludeAddress(session),
+        ),
+      },
+    );
     connectors['employee'] = _i1.EndpointConnector(
       name: 'employee',
       endpoint: endpoints['employee']!,
@@ -173,7 +205,7 @@ class Endpoints extends _i1.EndpointDispatch {
             _i1.Session session,
             Map<String, dynamic> params,
           ) async =>
-              (endpoints['employee'] as _i3.EmployeeEndpoint).insert(
+              (endpoints['employee'] as _i4.EmployeeEndpoint).insert(
             session,
             params['name'],
             companyId: params['companyId'],
@@ -198,7 +230,7 @@ class Endpoints extends _i1.EndpointDispatch {
             _i1.Session session,
             Map<String, dynamic> params,
           ) async =>
-              (endpoints['address'] as _i4.AddressEndpoint).insert(
+              (endpoints['address'] as _i5.AddressEndpoint).insert(
             session,
             params['street'],
           ),
@@ -210,7 +242,7 @@ class Endpoints extends _i1.EndpointDispatch {
             _i1.Session session,
             Map<String, dynamic> params,
           ) async =>
-              (endpoints['address'] as _i4.AddressEndpoint).find(session),
+              (endpoints['address'] as _i5.AddressEndpoint).find(session),
         ),
       },
     );
@@ -231,7 +263,7 @@ class Endpoints extends _i1.EndpointDispatch {
             _i1.Session session,
             Map<String, dynamic> params,
           ) async =>
-              (endpoints['user'] as _i5.UserEndpoint).insert(
+              (endpoints['user'] as _i6.UserEndpoint).insert(
             session,
             params['addressId'],
           ),
@@ -255,7 +287,7 @@ class Endpoints extends _i1.EndpointDispatch {
             _i1.Session session,
             Map<String, dynamic> params,
           ) async =>
-              (endpoints['user2'] as _i6.User2Endpoint).insert(
+              (endpoints['user2'] as _i7.User2Endpoint).insert(
             session,
             params['addressId'],
           ),
@@ -273,7 +305,7 @@ class Endpoints extends _i1.EndpointDispatch {
             _i1.Session session,
             Map<String, dynamic> params,
           ) async =>
-              (endpoints['user2'] as _i6.User2Endpoint).find(
+              (endpoints['user2'] as _i7.User2Endpoint).find(
             session,
             params['userId'],
           ),
@@ -297,7 +329,7 @@ class Endpoints extends _i1.EndpointDispatch {
             _i1.Session session,
             Map<String, dynamic> params,
           ) async =>
-              (endpoints['greeting'] as _i7.GreetingEndpoint).hello(
+              (endpoints['greeting'] as _i8.GreetingEndpoint).hello(
             session,
             params['name'],
           ),

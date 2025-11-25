@@ -78,6 +78,17 @@ class MyHomePageState extends State<MyHomePage> {
     }
   }
 
+  void _callHello2() async {
+    try {
+      final result = await client.user2EndPoint.findAndIncludeAddress();
+      print("result = ${result.length}");
+    } catch (e) {
+      setState(() {
+        _errorMessage = '$e';
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -96,7 +107,7 @@ class MyHomePageState extends State<MyHomePage> {
             Padding(
               padding: const EdgeInsets.only(bottom: 16.0),
               child: ElevatedButton(
-                onPressed: _callHello,
+                onPressed: _callHello2,
                 child: const Text('Send to Server'),
               ),
             ),

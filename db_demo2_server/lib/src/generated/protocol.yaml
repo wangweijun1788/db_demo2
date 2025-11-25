@@ -5,6 +5,9 @@ company4:
   - updateRow:
   - update:
   - deleteRow:
+user2EndPoint:
+  - find:
+  - findAndIncludeAddress:
 employee:
   - insert:
 address:

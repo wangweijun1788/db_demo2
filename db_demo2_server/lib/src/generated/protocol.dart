@@ -29,7 +29,8 @@ import 'model/v1/company.dart' as _i17;
 import 'model/v1/user.dart' as _i18;
 import 'model/v2/user2.dart' as _i19;
 import 'package:db_demo2_server/src/generated/model/curd/company.dart' as _i20;
-import 'package:db_demo2_server/src/generated/model/v1/address.dart' as _i21;
+import 'package:db_demo2_server/src/generated/model/v2/user2.dart' as _i21;
+import 'package:db_demo2_server/src/generated/model/v1/address.dart' as _i22;
 export 'greeting.dart';
 export 'model/curd/company.dart';
 export 'model/many2many/course.dart';
@@ -1049,8 +1050,12 @@ class Protocol extends _i1.SerializationManagerServer {
       return (data as List).map((e) => deserialize<_i20.Company4>(e)).toList()
           as T;
     }
-    if (t == List<_i21.Address>) {
-      return (data as List).map((e) => deserialize<_i21.Address>(e)).toList()
+    if (t == List<_i21.User2>) {
+      return (data as List).map((e) => deserialize<_i21.User2>(e)).toList()
+          as T;
+    }
+    if (t == List<_i22.Address>) {
+      return (data as List).map((e) => deserialize<_i22.Address>(e)).toList()
           as T;
     }
     try {

@@ -15,11 +15,11 @@ import 'package:serverpod_test/serverpod_test.dart' as _i1;
 import 'package:serverpod/serverpod.dart' as _i2;
 import 'dart:async' as _i3;
 import 'package:db_demo2_server/src/generated/model/curd/company.dart' as _i4;
+import 'package:db_demo2_server/src/generated/model/v2/user2.dart' as _i5;
 import 'package:db_demo2_server/src/generated/model/one2many/employee.dart'
-    as _i5;
-import 'package:db_demo2_server/src/generated/model/v1/address.dart' as _i6;
-import 'package:db_demo2_server/src/generated/model/v1/user.dart' as _i7;
-import 'package:db_demo2_server/src/generated/model/v2/user2.dart' as _i8;
+    as _i6;
+import 'package:db_demo2_server/src/generated/model/v1/address.dart' as _i7;
+import 'package:db_demo2_server/src/generated/model/v1/user.dart' as _i8;
 import 'package:db_demo2_server/src/generated/greeting.dart' as _i9;
 import 'package:db_demo2_server/src/generated/protocol.dart';
 import 'package:db_demo2_server/src/generated/endpoints.dart';
@@ -109,6 +109,8 @@ void withServerpod(
 class TestEndpoints {
   late final _Company4Endpoint company4;
 
+  late final _User2EndPoint user2EndPoint;
+
   late final _EmployeeEndpoint employee;
 
   late final _AddressEndpoint address;
@@ -128,6 +130,10 @@ class _InternalTestEndpoints extends TestEndpoints
     _i2.EndpointDispatch endpoints,
   ) {
     company4 = _Company4Endpoint(
+      endpoints,
+      serializationManager,
+    );
+    user2EndPoint = _User2EndPoint(
       endpoints,
       serializationManager,
     );
@@ -337,6 +343,71 @@ class _Company4Endpoint {
   }
 }
 
+class _User2EndPoint {
+  _User2EndPoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _i2.EndpointDispatch _endpointDispatch;
+
+  final _i2.SerializationManager _serializationManager;
+
+  _i3.Future<List<_i5.User2>> find(
+      _i1.TestSessionBuilder sessionBuilder) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+        endpoint: 'user2EndPoint',
+        method: 'find',
+      );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'user2EndPoint',
+          methodName: 'find',
+          parameters: _i1.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue = await (_localCallContext.method.call(
+          _localUniqueSession,
+          _localCallContext.arguments,
+        ) as _i3.Future<List<_i5.User2>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<List<_i5.User2>> findAndIncludeAddress(
+      _i1.TestSessionBuilder sessionBuilder) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+        endpoint: 'user2EndPoint',
+        method: 'findAndIncludeAddress',
+      );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'user2EndPoint',
+          methodName: 'findAndIncludeAddress',
+          parameters: _i1.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue = await (_localCallContext.method.call(
+          _localUniqueSession,
+          _localCallContext.arguments,
+        ) as _i3.Future<List<_i5.User2>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
 class _EmployeeEndpoint {
   _EmployeeEndpoint(
     this._endpointDispatch,
@@ -347,7 +418,7 @@ class _EmployeeEndpoint {
 
   final _i2.SerializationManager _serializationManager;
 
-  _i3.Future<_i5.Employee> insert(
+  _i3.Future<_i6.Employee> insert(
     _i1.TestSessionBuilder sessionBuilder,
     String name, {
     int? companyId,
@@ -372,7 +443,7 @@ class _EmployeeEndpoint {
         var _localReturnValue = await (_localCallContext.method.call(
           _localUniqueSession,
           _localCallContext.arguments,
-        ) as _i3.Future<_i5.Employee>);
+        ) as _i3.Future<_i6.Employee>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -391,7 +462,7 @@ class _AddressEndpoint {
 
   final _i2.SerializationManager _serializationManager;
 
-  _i3.Future<_i6.Address> insert(
+  _i3.Future<_i7.Address> insert(
     _i1.TestSessionBuilder sessionBuilder,
     String street,
   ) async {
@@ -412,7 +483,7 @@ class _AddressEndpoint {
         var _localReturnValue = await (_localCallContext.method.call(
           _localUniqueSession,
           _localCallContext.arguments,
-        ) as _i3.Future<_i6.Address>);
+        ) as _i3.Future<_i7.Address>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -420,7 +491,7 @@ class _AddressEndpoint {
     });
   }
 
-  _i3.Future<List<_i6.Address>> find(
+  _i3.Future<List<_i7.Address>> find(
       _i1.TestSessionBuilder sessionBuilder) async {
     return _i1.callAwaitableFunctionAndHandleExceptions(() async {
       var _localUniqueSession =
@@ -439,7 +510,7 @@ class _AddressEndpoint {
         var _localReturnValue = await (_localCallContext.method.call(
           _localUniqueSession,
           _localCallContext.arguments,
-        ) as _i3.Future<List<_i6.Address>>);
+        ) as _i3.Future<List<_i7.Address>>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -458,7 +529,7 @@ class _UserEndpoint {
 
   final _i2.SerializationManager _serializationManager;
 
-  _i3.Future<_i7.User> insert(
+  _i3.Future<_i8.User> insert(
     _i1.TestSessionBuilder sessionBuilder,
     int addressId,
   ) async {
@@ -479,7 +550,7 @@ class _UserEndpoint {
         var _localReturnValue = await (_localCallContext.method.call(
           _localUniqueSession,
           _localCallContext.arguments,
-        ) as _i3.Future<_i7.User>);
+        ) as _i3.Future<_i8.User>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -498,7 +569,7 @@ class _User2Endpoint {
 
   final _i2.SerializationManager _serializationManager;
 
-  _i3.Future<_i8.User2> insert(
+  _i3.Future<_i5.User2> insert(
     _i1.TestSessionBuilder sessionBuilder,
     int addressId,
   ) async {
@@ -519,7 +590,7 @@ class _User2Endpoint {
         var _localReturnValue = await (_localCallContext.method.call(
           _localUniqueSession,
           _localCallContext.arguments,
-        ) as _i3.Future<_i8.User2>);
+        ) as _i3.Future<_i5.User2>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -527,7 +598,7 @@ class _User2Endpoint {
     });
   }
 
-  _i3.Future<_i8.User2?> find(
+  _i3.Future<_i5.User2?> find(
     _i1.TestSessionBuilder sessionBuilder,
     int userId,
   ) async {
@@ -548,7 +619,7 @@ class _User2Endpoint {
         var _localReturnValue = await (_localCallContext.method.call(
           _localUniqueSession,
           _localCallContext.arguments,
-        ) as _i3.Future<_i8.User2?>);
+        ) as _i3.Future<_i5.User2?>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
