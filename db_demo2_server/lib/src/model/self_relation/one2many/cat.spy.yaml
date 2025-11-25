@@ -1,0 +1,7 @@
+# 每只猫最多一个母亲,可以有多个孩子,表中产生一个motherId表示母亲的id
+class: Cat
+table: cat
+fields:
+  name: String
+  mother: Cat?, relation(name=cat_kittens, optional, onDelete=SetNull)
+  kittens: List<Cat>?, relation(name=cat_kittens)
