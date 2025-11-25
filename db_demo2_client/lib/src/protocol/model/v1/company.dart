@@ -15,17 +15,21 @@ abstract class Company implements _i1.SerializableModel {
   Company._({
     this.id,
     required this.name,
+    required this.foundedAt,
   });
 
   factory Company({
     int? id,
     required String name,
+    required DateTime foundedAt,
   }) = _CompanyImpl;
 
   factory Company.fromJson(Map<String, dynamic> jsonSerialization) {
     return Company(
       id: jsonSerialization['id'] as int?,
       name: jsonSerialization['name'] as String,
+      foundedAt:
+          _i1.DateTimeJsonExtension.fromJson(jsonSerialization['foundedAt']),
     );
   }
 
@@ -36,18 +40,22 @@ abstract class Company implements _i1.SerializableModel {
 
   String name;
 
+  DateTime foundedAt;
+
   /// Returns a shallow copy of this [Company]
   /// with some or all fields replaced by the given arguments.
   @_i1.useResult
   Company copyWith({
     int? id,
     String? name,
+    DateTime? foundedAt,
   });
   @override
   Map<String, dynamic> toJson() {
     return {
       if (id != null) 'id': id,
       'name': name,
+      'foundedAt': foundedAt.toJson(),
     };
   }
 
@@ -63,9 +71,11 @@ class _CompanyImpl extends Company {
   _CompanyImpl({
     int? id,
     required String name,
+    required DateTime foundedAt,
   }) : super._(
           id: id,
           name: name,
+          foundedAt: foundedAt,
         );
 
   /// Returns a shallow copy of this [Company]
@@ -75,10 +85,12 @@ class _CompanyImpl extends Company {
   Company copyWith({
     Object? id = _Undefined,
     String? name,
+    DateTime? foundedAt,
   }) {
     return Company(
       id: id is int? ? id : this.id,
       name: name ?? this.name,
+      foundedAt: foundedAt ?? this.foundedAt,
     );
   }
 }

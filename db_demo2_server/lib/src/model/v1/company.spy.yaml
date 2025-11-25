@@ -2,3 +2,8 @@ class: Company
 table: company
 fields:
   name: String
+  foundedAt: DateTime
+indexes:
+  company_name_xxxx_unique_idx:
+    fields: name, foundedAt
+    unique: true

@@ -16,17 +16,21 @@ abstract class Company
   Company._({
     this.id,
     required this.name,
+    required this.foundedAt,
   });
 
   factory Company({
     int? id,
     required String name,
+    required DateTime foundedAt,
   }) = _CompanyImpl;
 
   factory Company.fromJson(Map<String, dynamic> jsonSerialization) {
     return Company(
       id: jsonSerialization['id'] as int?,
       name: jsonSerialization['name'] as String,
+      foundedAt:
+          _i1.DateTimeJsonExtension.fromJson(jsonSerialization['foundedAt']),
     );
   }
 
@@ -39,6 +43,8 @@ abstract class Company
 
   String name;
 
+  DateTime foundedAt;
+
   @override
   _i1.Table<int?> get table => t;
 
@@ -48,12 +54,14 @@ abstract class Company
   Company copyWith({
     int? id,
     String? name,
+    DateTime? foundedAt,
   });
   @override
   Map<String, dynamic> toJson() {
     return {
       if (id != null) 'id': id,
       'name': name,
+      'foundedAt': foundedAt.toJson(),
     };
   }
 
@@ -62,6 +70,7 @@ abstract class Company
     return {
       if (id != null) 'id': id,
       'name': name,
+      'foundedAt': foundedAt.toJson(),
     };
   }
 
@@ -101,9 +110,11 @@ class _CompanyImpl extends Company {
   _CompanyImpl({
     int? id,
     required String name,
+    required DateTime foundedAt,
   }) : super._(
           id: id,
           name: name,
+          foundedAt: foundedAt,
         );
 
   /// Returns a shallow copy of this [Company]
@@ -113,10 +124,12 @@ class _CompanyImpl extends Company {
   Company copyWith({
     Object? id = _Undefined,
     String? name,
+    DateTime? foundedAt,
   }) {
     return Company(
       id: id is int? ? id : this.id,
       name: name ?? this.name,
+      foundedAt: foundedAt ?? this.foundedAt,
     );
   }
 }
@@ -127,14 +140,21 @@ class CompanyTable extends _i1.Table<int?> {
       'name',
       this,
     );
+    foundedAt = _i1.ColumnDateTime(
+      'foundedAt',
+      this,
+    );
   }
 
   late final _i1.ColumnString name;
+
+  late final _i1.ColumnDateTime foundedAt;
 
   @override
   List<_i1.Column> get columns => [
         id,
         name,
+        foundedAt,
       ];
 }
 
