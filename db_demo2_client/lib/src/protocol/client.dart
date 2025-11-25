@@ -11,8 +11,93 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:serverpod_client/serverpod_client.dart' as _i1;
 import 'dart:async' as _i2;
-import 'package:db_demo2_client/src/protocol/greeting.dart' as _i3;
-import 'protocol.dart' as _i4;
+import 'package:db_demo2_client/src/protocol/model/one2many/employee.dart'
+    as _i3;
+import 'package:db_demo2_client/src/protocol/model/v1/address.dart' as _i4;
+import 'package:db_demo2_client/src/protocol/model/v1/user.dart' as _i5;
+import 'package:db_demo2_client/src/protocol/model/v2/user2.dart' as _i6;
+import 'package:db_demo2_client/src/protocol/greeting.dart' as _i7;
+import 'protocol.dart' as _i8;
+
+/// {@category Endpoint}
+class EndpointEmployee extends _i1.EndpointRef {
+  EndpointEmployee(_i1.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'employee';
+
+  _i2.Future<_i3.Employee> insert(
+    String name, {
+    int? companyId,
+  }) =>
+      caller.callServerEndpoint<_i3.Employee>(
+        'employee',
+        'insert',
+        {
+          'name': name,
+          'companyId': companyId,
+        },
+      );
+}
+
+/// {@category Endpoint}
+class EndpointAddress extends _i1.EndpointRef {
+  EndpointAddress(_i1.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'address';
+
+  _i2.Future<_i4.Address> insert(String street) =>
+      caller.callServerEndpoint<_i4.Address>(
+        'address',
+        'insert',
+        {'street': street},
+      );
+
+  _i2.Future<List<_i4.Address>> find() =>
+      caller.callServerEndpoint<List<_i4.Address>>(
+        'address',
+        'find',
+        {},
+      );
+}
+
+/// {@category Endpoint}
+class EndpointUser extends _i1.EndpointRef {
+  EndpointUser(_i1.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'user';
+
+  _i2.Future<_i5.User> insert(int addressId) =>
+      caller.callServerEndpoint<_i5.User>(
+        'user',
+        'insert',
+        {'addressId': addressId},
+      );
+}
+
+/// {@category Endpoint}
+class EndpointUser2 extends _i1.EndpointRef {
+  EndpointUser2(_i1.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'user2';
+
+  _i2.Future<_i6.User2> insert(int addressId) =>
+      caller.callServerEndpoint<_i6.User2>(
+        'user2',
+        'insert',
+        {'addressId': addressId},
+      );
+
+  _i2.Future<_i6.User2?> find(int userId) =>
+      caller.callServerEndpoint<_i6.User2?>(
+        'user2',
+        'find',
+        {'userId': userId},
+      );
+}
 
 /// This is an example endpoint that returns a greeting message through
 /// its [hello] method.
@@ -24,8 +109,8 @@ class EndpointGreeting extends _i1.EndpointRef {
   String get name => 'greeting';
 
   /// Returns a personalized greeting message: "Hello {name}".
-  _i2.Future<_i3.Greeting> hello(String name) =>
-      caller.callServerEndpoint<_i3.Greeting>(
+  _i2.Future<_i7.Greeting> hello(String name) =>
+      caller.callServerEndpoint<_i7.Greeting>(
         'greeting',
         'hello',
         {'name': name},
@@ -48,7 +133,7 @@ class Client extends _i1.ServerpodClientShared {
     bool? disconnectStreamsOnLostInternetConnection,
   }) : super(
           host,
-          _i4.Protocol(),
+          _i8.Protocol(),
           securityContext: securityContext,
           authenticationKeyManager: authenticationKeyManager,
           streamingConnectionTimeout: streamingConnectionTimeout,
@@ -58,13 +143,31 @@ class Client extends _i1.ServerpodClientShared {
           disconnectStreamsOnLostInternetConnection:
               disconnectStreamsOnLostInternetConnection,
         ) {
+    employee = EndpointEmployee(this);
+    address = EndpointAddress(this);
+    user = EndpointUser(this);
+    user2 = EndpointUser2(this);
     greeting = EndpointGreeting(this);
   }
+
+  late final EndpointEmployee employee;
+
+  late final EndpointAddress address;
+
+  late final EndpointUser user;
+
+  late final EndpointUser2 user2;
 
   late final EndpointGreeting greeting;
 
   @override
-  Map<String, _i1.EndpointRef> get endpointRefLookup => {'greeting': greeting};
+  Map<String, _i1.EndpointRef> get endpointRefLookup => {
+        'employee': employee,
+        'address': address,
+        'user': user,
+        'user2': user2,
+        'greeting': greeting,
+      };
 
   @override
   Map<String, _i1.ModuleEndpointCaller> get moduleLookup => {};

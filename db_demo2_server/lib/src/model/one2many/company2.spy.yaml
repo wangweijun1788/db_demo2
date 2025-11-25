@@ -1,0 +1,6 @@
+class: Company2
+table: company2
+fields:
+  name: String
+  # 在Employee表中生成隐式的外键id字段
+  employees: List<Employee>?, relation

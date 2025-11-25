@@ -1,2 +1,12 @@
+employee:
+  - insert:
+address:
+  - insert:
+  - find:
+user:
+  - insert:
+user2:
+  - insert:
+  - find:
 greeting:
   - hello:

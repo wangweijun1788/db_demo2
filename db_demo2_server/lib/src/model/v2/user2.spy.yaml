@@ -1,0 +1,9 @@
+class: User2
+table: user2
+fields:
+  # Foreign key field
+  address: Address?, relation
+indexes:
+  user2_address_unique_index:
+    fields: addressId
+    unique: true

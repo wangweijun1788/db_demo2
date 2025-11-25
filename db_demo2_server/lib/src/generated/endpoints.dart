@@ -10,19 +10,176 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:serverpod/serverpod.dart' as _i1;
-import '../greeting_endpoint.dart' as _i2;
+import '../endpoints/one2many/employee_endpoint.dart' as _i2;
+import '../endpoints/v1/address_endpoint.dart' as _i3;
+import '../endpoints/v1/user_endpoint.dart' as _i4;
+import '../endpoints/v2/user2_endpoint.dart' as _i5;
+import '../greeting_endpoint.dart' as _i6;
 
 class Endpoints extends _i1.EndpointDispatch {
   @override
   void initializeEndpoints(_i1.Server server) {
     var endpoints = <String, _i1.Endpoint>{
-      'greeting': _i2.GreetingEndpoint()
+      'employee': _i2.EmployeeEndpoint()
+        ..initialize(
+          server,
+          'employee',
+          null,
+        ),
+      'address': _i3.AddressEndpoint()
+        ..initialize(
+          server,
+          'address',
+          null,
+        ),
+      'user': _i4.UserEndpoint()
+        ..initialize(
+          server,
+          'user',
+          null,
+        ),
+      'user2': _i5.User2Endpoint()
+        ..initialize(
+          server,
+          'user2',
+          null,
+        ),
+      'greeting': _i6.GreetingEndpoint()
         ..initialize(
           server,
           'greeting',
           null,
-        )
+        ),
     };
+    connectors['employee'] = _i1.EndpointConnector(
+      name: 'employee',
+      endpoint: endpoints['employee']!,
+      methodConnectors: {
+        'insert': _i1.MethodConnector(
+          name: 'insert',
+          params: {
+            'name': _i1.ParameterDescription(
+              name: 'name',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'companyId': _i1.ParameterDescription(
+              name: 'companyId',
+              type: _i1.getType<int?>(),
+              nullable: true,
+            ),
+          },
+          call: (
+            _i1.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['employee'] as _i2.EmployeeEndpoint).insert(
+            session,
+            params['name'],
+            companyId: params['companyId'],
+          ),
+        )
+      },
+    );
+    connectors['address'] = _i1.EndpointConnector(
+      name: 'address',
+      endpoint: endpoints['address']!,
+      methodConnectors: {
+        'insert': _i1.MethodConnector(
+          name: 'insert',
+          params: {
+            'street': _i1.ParameterDescription(
+              name: 'street',
+              type: _i1.getType<String>(),
+              nullable: false,
+            )
+          },
+          call: (
+            _i1.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['address'] as _i3.AddressEndpoint).insert(
+            session,
+            params['street'],
+          ),
+        ),
+        'find': _i1.MethodConnector(
+          name: 'find',
+          params: {},
+          call: (
+            _i1.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['address'] as _i3.AddressEndpoint).find(session),
+        ),
+      },
+    );
+    connectors['user'] = _i1.EndpointConnector(
+      name: 'user',
+      endpoint: endpoints['user']!,
+      methodConnectors: {
+        'insert': _i1.MethodConnector(
+          name: 'insert',
+          params: {
+            'addressId': _i1.ParameterDescription(
+              name: 'addressId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            )
+          },
+          call: (
+            _i1.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['user'] as _i4.UserEndpoint).insert(
+            session,
+            params['addressId'],
+          ),
+        )
+      },
+    );
+    connectors['user2'] = _i1.EndpointConnector(
+      name: 'user2',
+      endpoint: endpoints['user2']!,
+      methodConnectors: {
+        'insert': _i1.MethodConnector(
+          name: 'insert',
+          params: {
+            'addressId': _i1.ParameterDescription(
+              name: 'addressId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            )
+          },
+          call: (
+            _i1.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['user2'] as _i5.User2Endpoint).insert(
+            session,
+            params['addressId'],
+          ),
+        ),
+        'find': _i1.MethodConnector(
+          name: 'find',
+          params: {
+            'userId': _i1.ParameterDescription(
+              name: 'userId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            )
+          },
+          call: (
+            _i1.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['user2'] as _i5.User2Endpoint).find(
+            session,
+            params['userId'],
+          ),
+        ),
+      },
+    );
     connectors['greeting'] = _i1.EndpointConnector(
       name: 'greeting',
       endpoint: endpoints['greeting']!,
@@ -40,7 +197,7 @@ class Endpoints extends _i1.EndpointDispatch {
             _i1.Session session,
             Map<String, dynamic> params,
           ) async =>
-              (endpoints['greeting'] as _i2.GreetingEndpoint).hello(
+              (endpoints['greeting'] as _i6.GreetingEndpoint).hello(
             session,
             params['name'],
           ),

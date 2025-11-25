@@ -12,7 +12,20 @@
 import 'package:serverpod/serverpod.dart' as _i1;
 import 'package:serverpod/protocol.dart' as _i2;
 import 'greeting.dart' as _i3;
+import 'model/one2many/company2.dart' as _i4;
+import 'model/one2many/employee.dart' as _i5;
+import 'model/v1/address.dart' as _i6;
+import 'model/v1/company.dart' as _i7;
+import 'model/v1/user.dart' as _i8;
+import 'model/v2/user2.dart' as _i9;
+import 'package:db_demo2_server/src/generated/model/v1/address.dart' as _i10;
 export 'greeting.dart';
+export 'model/one2many/company2.dart';
+export 'model/one2many/employee.dart';
+export 'model/v1/address.dart';
+export 'model/v1/company.dart';
+export 'model/v1/user.dart';
+export 'model/v2/user2.dart';
 
 class Protocol extends _i1.SerializationManagerServer {
   Protocol._();
@@ -22,7 +35,300 @@ class Protocol extends _i1.SerializationManagerServer {
   static final Protocol _instance = Protocol._();
 
   static final List<_i2.TableDefinition> targetTableDefinitions = [
-    ..._i2.Protocol.targetTableDefinitions
+    _i2.TableDefinition(
+      name: 'address',
+      dartName: 'Address',
+      schema: 'public',
+      module: 'db_demo2',
+      columns: [
+        _i2.ColumnDefinition(
+          name: 'id',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'nextval(\'address_id_seq\'::regclass)',
+        ),
+        _i2.ColumnDefinition(
+          name: 'street',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+      ],
+      foreignKeys: [],
+      indexes: [
+        _i2.IndexDefinition(
+          indexName: 'address_pkey',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'id',
+            )
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: true,
+        )
+      ],
+      managed: true,
+    ),
+    _i2.TableDefinition(
+      name: 'company',
+      dartName: 'Company',
+      schema: 'public',
+      module: 'db_demo2',
+      columns: [
+        _i2.ColumnDefinition(
+          name: 'id',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'nextval(\'company_id_seq\'::regclass)',
+        ),
+        _i2.ColumnDefinition(
+          name: 'name',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+      ],
+      foreignKeys: [],
+      indexes: [
+        _i2.IndexDefinition(
+          indexName: 'company_pkey',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'id',
+            )
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: true,
+        )
+      ],
+      managed: true,
+    ),
+    _i2.TableDefinition(
+      name: 'company2',
+      dartName: 'Company2',
+      schema: 'public',
+      module: 'db_demo2',
+      columns: [
+        _i2.ColumnDefinition(
+          name: 'id',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'nextval(\'company2_id_seq\'::regclass)',
+        ),
+        _i2.ColumnDefinition(
+          name: 'name',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+      ],
+      foreignKeys: [],
+      indexes: [
+        _i2.IndexDefinition(
+          indexName: 'company2_pkey',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'id',
+            )
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: true,
+        )
+      ],
+      managed: true,
+    ),
+    _i2.TableDefinition(
+      name: 'employee',
+      dartName: 'Employee',
+      schema: 'public',
+      module: 'db_demo2',
+      columns: [
+        _i2.ColumnDefinition(
+          name: 'id',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'nextval(\'employee_id_seq\'::regclass)',
+        ),
+        _i2.ColumnDefinition(
+          name: 'name',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: '_company2EmployeesCompany2Id',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: true,
+          dartType: 'int?',
+        ),
+      ],
+      foreignKeys: [
+        _i2.ForeignKeyDefinition(
+          constraintName: 'employee_fk_0',
+          columns: ['_company2EmployeesCompany2Id'],
+          referenceTable: 'company2',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _i2.ForeignKeyAction.noAction,
+          onDelete: _i2.ForeignKeyAction.noAction,
+          matchType: null,
+        )
+      ],
+      indexes: [
+        _i2.IndexDefinition(
+          indexName: 'employee_pkey',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'id',
+            )
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: true,
+        )
+      ],
+      managed: true,
+    ),
+    _i2.TableDefinition(
+      name: 'user',
+      dartName: 'User',
+      schema: 'public',
+      module: 'db_demo2',
+      columns: [
+        _i2.ColumnDefinition(
+          name: 'id',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'nextval(\'user_id_seq\'::regclass)',
+        ),
+        _i2.ColumnDefinition(
+          name: 'addressId',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+      ],
+      foreignKeys: [
+        _i2.ForeignKeyDefinition(
+          constraintName: 'user_fk_0',
+          columns: ['addressId'],
+          referenceTable: 'address',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _i2.ForeignKeyAction.noAction,
+          onDelete: _i2.ForeignKeyAction.noAction,
+          matchType: null,
+        )
+      ],
+      indexes: [
+        _i2.IndexDefinition(
+          indexName: 'user_pkey',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'id',
+            )
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: true,
+        ),
+        _i2.IndexDefinition(
+          indexName: 'user_address_unique_index',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'addressId',
+            )
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _i2.TableDefinition(
+      name: 'user2',
+      dartName: 'User2',
+      schema: 'public',
+      module: 'db_demo2',
+      columns: [
+        _i2.ColumnDefinition(
+          name: 'id',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'nextval(\'user2_id_seq\'::regclass)',
+        ),
+        _i2.ColumnDefinition(
+          name: 'addressId',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+      ],
+      foreignKeys: [
+        _i2.ForeignKeyDefinition(
+          constraintName: 'user2_fk_0',
+          columns: ['addressId'],
+          referenceTable: 'address',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _i2.ForeignKeyAction.noAction,
+          onDelete: _i2.ForeignKeyAction.noAction,
+          matchType: null,
+        )
+      ],
+      indexes: [
+        _i2.IndexDefinition(
+          indexName: 'user2_pkey',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'id',
+            )
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: true,
+        ),
+        _i2.IndexDefinition(
+          indexName: 'user2_address_unique_index',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'addressId',
+            )
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    ..._i2.Protocol.targetTableDefinitions,
   ];
 
   @override
@@ -34,8 +340,53 @@ class Protocol extends _i1.SerializationManagerServer {
     if (t == _i3.Greeting) {
       return _i3.Greeting.fromJson(data) as T;
     }
+    if (t == _i4.Company2) {
+      return _i4.Company2.fromJson(data) as T;
+    }
+    if (t == _i5.Employee) {
+      return _i5.Employee.fromJson(data) as T;
+    }
+    if (t == _i6.Address) {
+      return _i6.Address.fromJson(data) as T;
+    }
+    if (t == _i7.Company) {
+      return _i7.Company.fromJson(data) as T;
+    }
+    if (t == _i8.User) {
+      return _i8.User.fromJson(data) as T;
+    }
+    if (t == _i9.User2) {
+      return _i9.User2.fromJson(data) as T;
+    }
     if (t == _i1.getType<_i3.Greeting?>()) {
       return (data != null ? _i3.Greeting.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i4.Company2?>()) {
+      return (data != null ? _i4.Company2.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i5.Employee?>()) {
+      return (data != null ? _i5.Employee.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i6.Address?>()) {
+      return (data != null ? _i6.Address.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i7.Company?>()) {
+      return (data != null ? _i7.Company.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i8.User?>()) {
+      return (data != null ? _i8.User.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i9.User2?>()) {
+      return (data != null ? _i9.User2.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<List<_i5.Employee>?>()) {
+      return (data != null
+          ? (data as List).map((e) => deserialize<_i5.Employee>(e)).toList()
+          : null) as T;
+    }
+    if (t == List<_i10.Address>) {
+      return (data as List).map((e) => deserialize<_i10.Address>(e)).toList()
+          as T;
     }
     try {
       return _i2.Protocol().deserialize<T>(data, t);
@@ -49,6 +400,24 @@ class Protocol extends _i1.SerializationManagerServer {
     if (className != null) return className;
     if (data is _i3.Greeting) {
       return 'Greeting';
+    }
+    if (data is _i4.Company2) {
+      return 'Company2';
+    }
+    if (data is _i5.Employee) {
+      return 'Employee';
+    }
+    if (data is _i6.Address) {
+      return 'Address';
+    }
+    if (data is _i7.Company) {
+      return 'Company';
+    }
+    if (data is _i8.User) {
+      return 'User';
+    }
+    if (data is _i9.User2) {
+      return 'User2';
     }
     className = _i2.Protocol().getClassNameForObject(data);
     if (className != null) {
@@ -66,6 +435,24 @@ class Protocol extends _i1.SerializationManagerServer {
     if (dataClassName == 'Greeting') {
       return deserialize<_i3.Greeting>(data['data']);
     }
+    if (dataClassName == 'Company2') {
+      return deserialize<_i4.Company2>(data['data']);
+    }
+    if (dataClassName == 'Employee') {
+      return deserialize<_i5.Employee>(data['data']);
+    }
+    if (dataClassName == 'Address') {
+      return deserialize<_i6.Address>(data['data']);
+    }
+    if (dataClassName == 'Company') {
+      return deserialize<_i7.Company>(data['data']);
+    }
+    if (dataClassName == 'User') {
+      return deserialize<_i8.User>(data['data']);
+    }
+    if (dataClassName == 'User2') {
+      return deserialize<_i9.User2>(data['data']);
+    }
     if (dataClassName.startsWith('serverpod.')) {
       data['className'] = dataClassName.substring(10);
       return _i2.Protocol().deserializeByClassName(data);
@@ -80,6 +467,20 @@ class Protocol extends _i1.SerializationManagerServer {
       if (table != null) {
         return table;
       }
+    }
+    switch (t) {
+      case _i4.Company2:
+        return _i4.Company2.t;
+      case _i5.Employee:
+        return _i5.Employee.t;
+      case _i6.Address:
+        return _i6.Address.t;
+      case _i7.Company:
+        return _i7.Company.t;
+      case _i8.User:
+        return _i8.User.t;
+      case _i9.User2:
+        return _i9.User2.t;
     }
     return null;
   }
