@@ -20,12 +20,26 @@ void main() {
         // Company4 updatedCompany = await updateRow(sessionBuilder, endpoints);
         // expect(updatedCompany.name, 'Google');
 
-        await endpoints.company4.insert(sessionBuilder);
-        final result = await endpoints.company4.update(sessionBuilder);
-        expect(result.length, 2);
+        // await endpoints.company4.insert(sessionBuilder);
+        // final result = await endpoints.company4.update(sessionBuilder);
+        // expect(result.length, 2);
+
+        List<Company4> afterfindList = await testDelete(sessionBuilder, endpoints);
+        expect(afterfindList.length, 0);
       },
     );
   });
+}
+
+Future<List<Company4>> testDelete(TestSessionBuilder sessionBuilder, TestEndpoints endpoints) async {
+  final company4 = await insertRow(sessionBuilder, endpoints, "duanxia");
+  final findList = await endpoints.company4.findAll(sessionBuilder);
+  for (var company4 in findList) {
+    print('before delete id: ${company4.id}, name: ${company4.name}');
+  }
+  await endpoints.company4.deleteRow(sessionBuilder, company4.id!);
+  final afterfindList = await endpoints.company4.findAll(sessionBuilder);
+  return afterfindList;
 }
 
 Future<Company4> updateRow(TestSessionBuilder sessionBuilder, TestEndpoints endpoints) async {
@@ -50,7 +64,7 @@ Future<List<Company4>> insertCompanies(TestEndpoints endpoints, TestSessionBuild
 }
 
 Future<Company4> insertRow(TestSessionBuilder sessionBuilder, TestEndpoints endpoints, String name) async {
-  final company4 = await endpoints.company4.insertRow(sessionBuilder, 'Serverpod');
+  final company4 = await endpoints.company4.insertRow(sessionBuilder, name);
   print('test id: ${company4.id}, name: ${company4.name}');
   return company4;
 }

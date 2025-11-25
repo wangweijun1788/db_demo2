@@ -48,4 +48,14 @@ class Company4Endpoint extends Endpoint {
     print('new companies = $companies');
     return updatedCompanies;
   }
+
+  /// 删除单行
+  Future<void> deleteRow(Session session, int companyId) async {
+    var company = await Company4.db.findById(session, companyId); // Fetched company has its id set
+    if (company == null) {
+      throw Exception('Company not found');
+    }
+    final companyDeleted = await Company4.db.deleteRow(session, company);
+    return;
+  }
 }

@@ -4,6 +4,7 @@ company4:
   - findAll:
   - updateRow:
   - update:
+  - deleteRow:
 employee:
   - insert:
 address:

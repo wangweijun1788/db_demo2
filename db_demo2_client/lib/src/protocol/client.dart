@@ -65,12 +65,19 @@ class EndpointCompany4 extends _i1.EndpointRef {
         },
       );
 
-  /// 插入多行数据
+  /// 更新多行数据
   _i2.Future<List<_i3.Company4>> update() =>
       caller.callServerEndpoint<List<_i3.Company4>>(
         'company4',
         'update',
         {},
+      );
+
+  /// 删除单行
+  _i2.Future<void> deleteRow(int companyId) => caller.callServerEndpoint<void>(
+        'company4',
+        'deleteRow',
+        {'companyId': companyId},
       );
 }
 

@@ -131,6 +131,24 @@ class Endpoints extends _i1.EndpointDispatch {
           ) async =>
               (endpoints['company4'] as _i2.Company4Endpoint).update(session),
         ),
+        'deleteRow': _i1.MethodConnector(
+          name: 'deleteRow',
+          params: {
+            'companyId': _i1.ParameterDescription(
+              name: 'companyId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            )
+          },
+          call: (
+            _i1.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['company4'] as _i2.Company4Endpoint).deleteRow(
+            session,
+            params['companyId'],
+          ),
+        ),
       },
     );
     connectors['employee'] = _i1.EndpointConnector(

@@ -306,6 +306,35 @@ class _Company4Endpoint {
       }
     });
   }
+
+  _i3.Future<void> deleteRow(
+    _i1.TestSessionBuilder sessionBuilder,
+    int companyId,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+        endpoint: 'company4',
+        method: 'deleteRow',
+      );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'company4',
+          methodName: 'deleteRow',
+          parameters: _i1.testObjectToJson({'companyId': companyId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue = await (_localCallContext.method.call(
+          _localUniqueSession,
+          _localCallContext.arguments,
+        ) as _i3.Future<void>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
 }
 
 class _EmployeeEndpoint {
