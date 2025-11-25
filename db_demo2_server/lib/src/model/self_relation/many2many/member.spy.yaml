@@ -1,0 +1,8 @@
+# 每个成员都有一个列表，列出了所有被自己阻塞的其他成员，以及另一个列表，列出了所有阻塞自己的成员。
+# 但由于列表需要指向一个外键，而不能直接指向另一个列表，因此我们需要定义一个连接表来保存行之间的关联。
+class: Member
+table: member
+fields:
+  name: String
+  blocking: List<Blocking>?, relation(name=member_blocked_by_me)
+  blockedBy: List<Blocking>?, relation(name=member_blocking_me)

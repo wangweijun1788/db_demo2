@@ -18,13 +18,15 @@ import 'model/one2many/company2.dart' as _i6;
 import 'model/one2many/employee.dart' as _i7;
 import 'model/one2many_v2/company3.dart' as _i8;
 import 'model/one2many_v2/employee3.dart' as _i9;
-import 'model/self_relation/one2many/cat.dart' as _i10;
-import 'model/self_relation/one2one/post.dart' as _i11;
-import 'model/v1/address.dart' as _i12;
-import 'model/v1/company.dart' as _i13;
-import 'model/v1/user.dart' as _i14;
-import 'model/v2/user2.dart' as _i15;
-import 'package:db_demo2_client/src/protocol/model/v1/address.dart' as _i16;
+import 'model/self_relation/many2many/blocking.dart' as _i10;
+import 'model/self_relation/many2many/member.dart' as _i11;
+import 'model/self_relation/one2many/cat.dart' as _i12;
+import 'model/self_relation/one2one/post.dart' as _i13;
+import 'model/v1/address.dart' as _i14;
+import 'model/v1/company.dart' as _i15;
+import 'model/v1/user.dart' as _i16;
+import 'model/v2/user2.dart' as _i17;
+import 'package:db_demo2_client/src/protocol/model/v1/address.dart' as _i18;
 export 'greeting.dart';
 export 'model/many2many/course.dart';
 export 'model/many2many/enrollment.dart';
@@ -33,6 +35,8 @@ export 'model/one2many/company2.dart';
 export 'model/one2many/employee.dart';
 export 'model/one2many_v2/company3.dart';
 export 'model/one2many_v2/employee3.dart';
+export 'model/self_relation/many2many/blocking.dart';
+export 'model/self_relation/many2many/member.dart';
 export 'model/self_relation/one2many/cat.dart';
 export 'model/self_relation/one2one/post.dart';
 export 'model/v1/address.dart';
@@ -78,23 +82,29 @@ class Protocol extends _i1.SerializationManager {
     if (t == _i9.Employee3) {
       return _i9.Employee3.fromJson(data) as T;
     }
-    if (t == _i10.Cat) {
-      return _i10.Cat.fromJson(data) as T;
+    if (t == _i10.Blocking) {
+      return _i10.Blocking.fromJson(data) as T;
     }
-    if (t == _i11.Post) {
-      return _i11.Post.fromJson(data) as T;
+    if (t == _i11.Member) {
+      return _i11.Member.fromJson(data) as T;
     }
-    if (t == _i12.Address) {
-      return _i12.Address.fromJson(data) as T;
+    if (t == _i12.Cat) {
+      return _i12.Cat.fromJson(data) as T;
     }
-    if (t == _i13.Company) {
-      return _i13.Company.fromJson(data) as T;
+    if (t == _i13.Post) {
+      return _i13.Post.fromJson(data) as T;
     }
-    if (t == _i14.User) {
-      return _i14.User.fromJson(data) as T;
+    if (t == _i14.Address) {
+      return _i14.Address.fromJson(data) as T;
     }
-    if (t == _i15.User2) {
-      return _i15.User2.fromJson(data) as T;
+    if (t == _i15.Company) {
+      return _i15.Company.fromJson(data) as T;
+    }
+    if (t == _i16.User) {
+      return _i16.User.fromJson(data) as T;
+    }
+    if (t == _i17.User2) {
+      return _i17.User2.fromJson(data) as T;
     }
     if (t == _i1.getType<_i2.Greeting?>()) {
       return (data != null ? _i2.Greeting.fromJson(data) : null) as T;
@@ -120,23 +130,29 @@ class Protocol extends _i1.SerializationManager {
     if (t == _i1.getType<_i9.Employee3?>()) {
       return (data != null ? _i9.Employee3.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i10.Cat?>()) {
-      return (data != null ? _i10.Cat.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i10.Blocking?>()) {
+      return (data != null ? _i10.Blocking.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i11.Post?>()) {
-      return (data != null ? _i11.Post.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i11.Member?>()) {
+      return (data != null ? _i11.Member.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i12.Address?>()) {
-      return (data != null ? _i12.Address.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i12.Cat?>()) {
+      return (data != null ? _i12.Cat.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i13.Company?>()) {
-      return (data != null ? _i13.Company.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i13.Post?>()) {
+      return (data != null ? _i13.Post.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i14.User?>()) {
-      return (data != null ? _i14.User.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i14.Address?>()) {
+      return (data != null ? _i14.Address.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i15.User2?>()) {
-      return (data != null ? _i15.User2.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i15.Company?>()) {
+      return (data != null ? _i15.Company.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i16.User?>()) {
+      return (data != null ? _i16.User.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i17.User2?>()) {
+      return (data != null ? _i17.User2.fromJson(data) : null) as T;
     }
     if (t == _i1.getType<List<_i4.Enrollment>?>()) {
       return (data != null
@@ -153,13 +169,23 @@ class Protocol extends _i1.SerializationManager {
           ? (data as List).map((e) => deserialize<_i7.Employee>(e)).toList()
           : null) as T;
     }
-    if (t == _i1.getType<List<_i10.Cat>?>()) {
+    if (t == _i1.getType<List<_i10.Blocking>?>()) {
       return (data != null
-          ? (data as List).map((e) => deserialize<_i10.Cat>(e)).toList()
+          ? (data as List).map((e) => deserialize<_i10.Blocking>(e)).toList()
           : null) as T;
     }
-    if (t == List<_i16.Address>) {
-      return (data as List).map((e) => deserialize<_i16.Address>(e)).toList()
+    if (t == _i1.getType<List<_i10.Blocking>?>()) {
+      return (data != null
+          ? (data as List).map((e) => deserialize<_i10.Blocking>(e)).toList()
+          : null) as T;
+    }
+    if (t == _i1.getType<List<_i12.Cat>?>()) {
+      return (data != null
+          ? (data as List).map((e) => deserialize<_i12.Cat>(e)).toList()
+          : null) as T;
+    }
+    if (t == List<_i18.Address>) {
+      return (data as List).map((e) => deserialize<_i18.Address>(e)).toList()
           as T;
     }
     return super.deserialize<T>(data, t);
@@ -193,22 +219,28 @@ class Protocol extends _i1.SerializationManager {
     if (data is _i9.Employee3) {
       return 'Employee3';
     }
-    if (data is _i10.Cat) {
+    if (data is _i10.Blocking) {
+      return 'Blocking';
+    }
+    if (data is _i11.Member) {
+      return 'Member';
+    }
+    if (data is _i12.Cat) {
       return 'Cat';
     }
-    if (data is _i11.Post) {
+    if (data is _i13.Post) {
       return 'Post';
     }
-    if (data is _i12.Address) {
+    if (data is _i14.Address) {
       return 'Address';
     }
-    if (data is _i13.Company) {
+    if (data is _i15.Company) {
       return 'Company';
     }
-    if (data is _i14.User) {
+    if (data is _i16.User) {
       return 'User';
     }
-    if (data is _i15.User2) {
+    if (data is _i17.User2) {
       return 'User2';
     }
     return null;
@@ -244,23 +276,29 @@ class Protocol extends _i1.SerializationManager {
     if (dataClassName == 'Employee3') {
       return deserialize<_i9.Employee3>(data['data']);
     }
+    if (dataClassName == 'Blocking') {
+      return deserialize<_i10.Blocking>(data['data']);
+    }
+    if (dataClassName == 'Member') {
+      return deserialize<_i11.Member>(data['data']);
+    }
     if (dataClassName == 'Cat') {
-      return deserialize<_i10.Cat>(data['data']);
+      return deserialize<_i12.Cat>(data['data']);
     }
     if (dataClassName == 'Post') {
-      return deserialize<_i11.Post>(data['data']);
+      return deserialize<_i13.Post>(data['data']);
     }
     if (dataClassName == 'Address') {
-      return deserialize<_i12.Address>(data['data']);
+      return deserialize<_i14.Address>(data['data']);
     }
     if (dataClassName == 'Company') {
-      return deserialize<_i13.Company>(data['data']);
+      return deserialize<_i15.Company>(data['data']);
     }
     if (dataClassName == 'User') {
-      return deserialize<_i14.User>(data['data']);
+      return deserialize<_i16.User>(data['data']);
     }
     if (dataClassName == 'User2') {
-      return deserialize<_i15.User2>(data['data']);
+      return deserialize<_i17.User2>(data['data']);
     }
     return super.deserializeByClassName(data);
   }
