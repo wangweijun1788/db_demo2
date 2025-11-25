@@ -11,16 +11,22 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:serverpod_client/serverpod_client.dart' as _i1;
 import 'greeting.dart' as _i2;
-import 'model/one2many/company2.dart' as _i3;
-import 'model/one2many/employee.dart' as _i4;
-import 'model/one2many_v2/company3.dart' as _i5;
-import 'model/one2many_v2/employee3.dart' as _i6;
-import 'model/v1/address.dart' as _i7;
-import 'model/v1/company.dart' as _i8;
-import 'model/v1/user.dart' as _i9;
-import 'model/v2/user2.dart' as _i10;
-import 'package:db_demo2_client/src/protocol/model/v1/address.dart' as _i11;
+import 'model/many2many/course.dart' as _i3;
+import 'model/many2many/enrollment.dart' as _i4;
+import 'model/many2many/student.dart' as _i5;
+import 'model/one2many/company2.dart' as _i6;
+import 'model/one2many/employee.dart' as _i7;
+import 'model/one2many_v2/company3.dart' as _i8;
+import 'model/one2many_v2/employee3.dart' as _i9;
+import 'model/v1/address.dart' as _i10;
+import 'model/v1/company.dart' as _i11;
+import 'model/v1/user.dart' as _i12;
+import 'model/v2/user2.dart' as _i13;
+import 'package:db_demo2_client/src/protocol/model/v1/address.dart' as _i14;
 export 'greeting.dart';
+export 'model/many2many/course.dart';
+export 'model/many2many/enrollment.dart';
+export 'model/many2many/student.dart';
 export 'model/one2many/company2.dart';
 export 'model/one2many/employee.dart';
 export 'model/one2many_v2/company3.dart';
@@ -47,64 +53,92 @@ class Protocol extends _i1.SerializationManager {
     if (t == _i2.Greeting) {
       return _i2.Greeting.fromJson(data) as T;
     }
-    if (t == _i3.Company2) {
-      return _i3.Company2.fromJson(data) as T;
+    if (t == _i3.Course) {
+      return _i3.Course.fromJson(data) as T;
     }
-    if (t == _i4.Employee) {
-      return _i4.Employee.fromJson(data) as T;
+    if (t == _i4.Enrollment) {
+      return _i4.Enrollment.fromJson(data) as T;
     }
-    if (t == _i5.Company3) {
-      return _i5.Company3.fromJson(data) as T;
+    if (t == _i5.Student) {
+      return _i5.Student.fromJson(data) as T;
     }
-    if (t == _i6.Employee3) {
-      return _i6.Employee3.fromJson(data) as T;
+    if (t == _i6.Company2) {
+      return _i6.Company2.fromJson(data) as T;
     }
-    if (t == _i7.Address) {
-      return _i7.Address.fromJson(data) as T;
+    if (t == _i7.Employee) {
+      return _i7.Employee.fromJson(data) as T;
     }
-    if (t == _i8.Company) {
-      return _i8.Company.fromJson(data) as T;
+    if (t == _i8.Company3) {
+      return _i8.Company3.fromJson(data) as T;
     }
-    if (t == _i9.User) {
-      return _i9.User.fromJson(data) as T;
+    if (t == _i9.Employee3) {
+      return _i9.Employee3.fromJson(data) as T;
     }
-    if (t == _i10.User2) {
-      return _i10.User2.fromJson(data) as T;
+    if (t == _i10.Address) {
+      return _i10.Address.fromJson(data) as T;
+    }
+    if (t == _i11.Company) {
+      return _i11.Company.fromJson(data) as T;
+    }
+    if (t == _i12.User) {
+      return _i12.User.fromJson(data) as T;
+    }
+    if (t == _i13.User2) {
+      return _i13.User2.fromJson(data) as T;
     }
     if (t == _i1.getType<_i2.Greeting?>()) {
       return (data != null ? _i2.Greeting.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i3.Company2?>()) {
-      return (data != null ? _i3.Company2.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i3.Course?>()) {
+      return (data != null ? _i3.Course.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i4.Employee?>()) {
-      return (data != null ? _i4.Employee.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i4.Enrollment?>()) {
+      return (data != null ? _i4.Enrollment.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i5.Company3?>()) {
-      return (data != null ? _i5.Company3.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i5.Student?>()) {
+      return (data != null ? _i5.Student.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i6.Employee3?>()) {
-      return (data != null ? _i6.Employee3.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i6.Company2?>()) {
+      return (data != null ? _i6.Company2.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i7.Address?>()) {
-      return (data != null ? _i7.Address.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i7.Employee?>()) {
+      return (data != null ? _i7.Employee.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i8.Company?>()) {
-      return (data != null ? _i8.Company.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i8.Company3?>()) {
+      return (data != null ? _i8.Company3.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i9.User?>()) {
-      return (data != null ? _i9.User.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i9.Employee3?>()) {
+      return (data != null ? _i9.Employee3.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i10.User2?>()) {
-      return (data != null ? _i10.User2.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i10.Address?>()) {
+      return (data != null ? _i10.Address.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<List<_i4.Employee>?>()) {
+    if (t == _i1.getType<_i11.Company?>()) {
+      return (data != null ? _i11.Company.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i12.User?>()) {
+      return (data != null ? _i12.User.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i13.User2?>()) {
+      return (data != null ? _i13.User2.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<List<_i4.Enrollment>?>()) {
       return (data != null
-          ? (data as List).map((e) => deserialize<_i4.Employee>(e)).toList()
+          ? (data as List).map((e) => deserialize<_i4.Enrollment>(e)).toList()
           : null) as T;
     }
-    if (t == List<_i11.Address>) {
-      return (data as List).map((e) => deserialize<_i11.Address>(e)).toList()
+    if (t == _i1.getType<List<_i4.Enrollment>?>()) {
+      return (data != null
+          ? (data as List).map((e) => deserialize<_i4.Enrollment>(e)).toList()
+          : null) as T;
+    }
+    if (t == _i1.getType<List<_i7.Employee>?>()) {
+      return (data != null
+          ? (data as List).map((e) => deserialize<_i7.Employee>(e)).toList()
+          : null) as T;
+    }
+    if (t == List<_i14.Address>) {
+      return (data as List).map((e) => deserialize<_i14.Address>(e)).toList()
           as T;
     }
     return super.deserialize<T>(data, t);
@@ -117,28 +151,37 @@ class Protocol extends _i1.SerializationManager {
     if (data is _i2.Greeting) {
       return 'Greeting';
     }
-    if (data is _i3.Company2) {
+    if (data is _i3.Course) {
+      return 'Course';
+    }
+    if (data is _i4.Enrollment) {
+      return 'Enrollment';
+    }
+    if (data is _i5.Student) {
+      return 'Student';
+    }
+    if (data is _i6.Company2) {
       return 'Company2';
     }
-    if (data is _i4.Employee) {
+    if (data is _i7.Employee) {
       return 'Employee';
     }
-    if (data is _i5.Company3) {
+    if (data is _i8.Company3) {
       return 'Company3';
     }
-    if (data is _i6.Employee3) {
+    if (data is _i9.Employee3) {
       return 'Employee3';
     }
-    if (data is _i7.Address) {
+    if (data is _i10.Address) {
       return 'Address';
     }
-    if (data is _i8.Company) {
+    if (data is _i11.Company) {
       return 'Company';
     }
-    if (data is _i9.User) {
+    if (data is _i12.User) {
       return 'User';
     }
-    if (data is _i10.User2) {
+    if (data is _i13.User2) {
       return 'User2';
     }
     return null;
@@ -153,29 +196,38 @@ class Protocol extends _i1.SerializationManager {
     if (dataClassName == 'Greeting') {
       return deserialize<_i2.Greeting>(data['data']);
     }
+    if (dataClassName == 'Course') {
+      return deserialize<_i3.Course>(data['data']);
+    }
+    if (dataClassName == 'Enrollment') {
+      return deserialize<_i4.Enrollment>(data['data']);
+    }
+    if (dataClassName == 'Student') {
+      return deserialize<_i5.Student>(data['data']);
+    }
     if (dataClassName == 'Company2') {
-      return deserialize<_i3.Company2>(data['data']);
+      return deserialize<_i6.Company2>(data['data']);
     }
     if (dataClassName == 'Employee') {
-      return deserialize<_i4.Employee>(data['data']);
+      return deserialize<_i7.Employee>(data['data']);
     }
     if (dataClassName == 'Company3') {
-      return deserialize<_i5.Company3>(data['data']);
+      return deserialize<_i8.Company3>(data['data']);
     }
     if (dataClassName == 'Employee3') {
-      return deserialize<_i6.Employee3>(data['data']);
+      return deserialize<_i9.Employee3>(data['data']);
     }
     if (dataClassName == 'Address') {
-      return deserialize<_i7.Address>(data['data']);
+      return deserialize<_i10.Address>(data['data']);
     }
     if (dataClassName == 'Company') {
-      return deserialize<_i8.Company>(data['data']);
+      return deserialize<_i11.Company>(data['data']);
     }
     if (dataClassName == 'User') {
-      return deserialize<_i9.User>(data['data']);
+      return deserialize<_i12.User>(data['data']);
     }
     if (dataClassName == 'User2') {
-      return deserialize<_i10.User2>(data['data']);
+      return deserialize<_i13.User2>(data['data']);
     }
     return super.deserializeByClassName(data);
   }
