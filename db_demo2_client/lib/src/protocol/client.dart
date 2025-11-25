@@ -27,11 +27,28 @@ class EndpointCompany4 extends _i1.EndpointRef {
   @override
   String get name => 'company4';
 
+  /// 插入一行数据
   _i2.Future<_i3.Company4> insertRow(String name) =>
       caller.callServerEndpoint<_i3.Company4>(
         'company4',
         'insertRow',
         {'name': name},
+      );
+
+  /// 插入多行数据
+  _i2.Future<List<_i3.Company4>> insert() =>
+      caller.callServerEndpoint<List<_i3.Company4>>(
+        'company4',
+        'insert',
+        {},
+      );
+
+  /// 查找所有数据
+  _i2.Future<List<_i3.Company4>> findAll() =>
+      caller.callServerEndpoint<List<_i3.Company4>>(
+        'company4',
+        'findAll',
+        {},
       );
 }
 

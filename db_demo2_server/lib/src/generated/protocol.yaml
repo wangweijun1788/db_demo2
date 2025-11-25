@@ -1,5 +1,7 @@
 company4:
   - insertRow:
+  - insert:
+  - findAll:
 employee:
   - insert:
 address:

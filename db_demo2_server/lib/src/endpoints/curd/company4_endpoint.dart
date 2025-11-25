@@ -3,10 +3,28 @@ import 'package:serverpod/server.dart';
 
 class Company4Endpoint extends Endpoint {
 
+  /// 插入一行数据
   Future<Company4> insertRow(Session session, String name) async {
     final row = Company4(name: name);
     final company = await Company4.db.insertRow(session, row);
     session.log('inserted row: $company');
     return company;
+  }
+
+  /// 插入多行数据
+  Future<List<Company4>> insert(Session session) async {
+    var rows = [Company4(name: 'Serverpod'), Company4(name: 'Google')];
+    var companies = await Company4.db.insert(session, rows);
+    return companies;
+  }
+
+  /// 查找所有数据
+  Future<List<Company4>> findAll(Session session) async {
+    var companies = await Company4.db.find(
+      session,
+      where: (t) => t.id < 100,
+      limit: 50,
+    );
+    return companies;
   }
 }

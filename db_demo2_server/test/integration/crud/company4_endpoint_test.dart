@@ -14,13 +14,28 @@ void main() {
     test(
       'test user insert endpoint',
       () async {
-        // 先插入一个地址(注意并不是插入到developer数据库，只是在测试环境中模拟插入)
-        final company4 =
-            await endpoints.company4.insertRow(sessionBuilder, 'Serverpod');
-        print('test id: ${company4.id}, name: ${company4.name}');
-
-        expect(company4.name, 'Serverpod');
+        List<Company4> findList = await insertCompanies(endpoints, sessionBuilder);
+        expect(findList.length, 2);
       },
     );
   });
+}
+
+Future<List<Company4>> insertCompanies(TestEndpoints endpoints, TestSessionBuilder sessionBuilder) async {
+  final list = await endpoints.company4.insert(sessionBuilder);
+  for (var company4 in list) {
+    print('list id: ${company4.id}, company4: $company4');
+  }
+
+         final findList = await endpoints.company4.findAll(sessionBuilder);
+  findList.forEach((company4) {
+    print('findList id: ${company4.id}, name: ${company4.name}');
+  });
+  return findList;
+}
+
+Future<Company4> insertRow(TestSessionBuilder sessionBuilder, TestEndpoints endpoints, String name) async {
+  final company4 = await endpoints.company4.insertRow(sessionBuilder, 'Serverpod');
+  print('test id: ${company4.id}, name: ${company4.name}');
+  return company4;
 }
