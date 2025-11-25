@@ -64,6 +64,14 @@ class EndpointCompany4 extends _i1.EndpointRef {
           'newName': newName,
         },
       );
+
+  /// 插入多行数据
+  _i2.Future<List<_i3.Company4>> update() =>
+      caller.callServerEndpoint<List<_i3.Company4>>(
+        'company4',
+        'update',
+        {},
+      );
 }
 
 /// {@category Endpoint}

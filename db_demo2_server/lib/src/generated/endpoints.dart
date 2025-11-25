@@ -122,6 +122,15 @@ class Endpoints extends _i1.EndpointDispatch {
             params['newName'],
           ),
         ),
+        'update': _i1.MethodConnector(
+          name: 'update',
+          params: {},
+          call: (
+            _i1.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['company4'] as _i2.Company4Endpoint).update(session),
+        ),
       },
     );
     connectors['employee'] = _i1.EndpointConnector(

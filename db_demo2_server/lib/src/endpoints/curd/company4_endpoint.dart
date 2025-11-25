@@ -39,4 +39,13 @@ class Company4Endpoint extends Endpoint {
     return updatedCompany;
   }
 
+  /// 更新多行数据
+  Future<List<Company4>> update(Session session) async {
+    var companies = await Company4.db.find(session);
+    print('old companies = $companies');
+    companies = companies.map((c) => c.copyWith(name: 'New name')).toList();
+    var updatedCompanies = await Company4.db.update(session, companies);
+    print('new companies = $companies');
+    return updatedCompanies;
+  }
 }

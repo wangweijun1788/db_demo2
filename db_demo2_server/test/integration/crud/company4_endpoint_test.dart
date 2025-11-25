@@ -17,14 +17,23 @@ void main() {
         // List<Company4> findList = await insertCompanies(endpoints, sessionBuilder);
         // expect(findList.length, 2);
 
-        Company4 company4 = await insertRow(sessionBuilder, endpoints, 'Serverpod');
-        print('old company4 = $company4');
-        final updatedCompany = await endpoints.company4.updateRow(sessionBuilder, company4.id!, 'Google');
-        print('old updatedCompany = $updatedCompany');
-        expect(updatedCompany.name, 'Google');
+        // Company4 updatedCompany = await updateRow(sessionBuilder, endpoints);
+        // expect(updatedCompany.name, 'Google');
+
+        await endpoints.company4.insert(sessionBuilder);
+        final result = await endpoints.company4.update(sessionBuilder);
+        expect(result.length, 2);
       },
     );
   });
+}
+
+Future<Company4> updateRow(TestSessionBuilder sessionBuilder, TestEndpoints endpoints) async {
+  Company4 company4 = await insertRow(sessionBuilder, endpoints, 'Serverpod');
+  print('old company4 = $company4');
+  final updatedCompany = await endpoints.company4.updateRow(sessionBuilder, company4.id!, 'Google');
+  print('old updatedCompany = $updatedCompany');
+  return updatedCompany;
 }
 
 Future<List<Company4>> insertCompanies(TestEndpoints endpoints, TestSessionBuilder sessionBuilder) async {
