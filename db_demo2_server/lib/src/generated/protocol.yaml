@@ -2,6 +2,7 @@ company4:
   - insertRow:
   - insert:
   - findAll:
+  - updateRow:
 employee:
   - insert:
 address:

@@ -27,4 +27,16 @@ class Company4Endpoint extends Endpoint {
     );
     return companies;
   }
+
+  /// 更新一行数据
+  Future<Company4> updateRow(Session session, int companyId, String newName) async {
+    final company = await Company4.db.findById(session, companyId); // Fetched company has its id set
+    if (company == null) {
+      throw Exception('Company not found');
+    }
+    company.name = newName;
+    final updatedCompany = await Company4.db.updateRow(session, company);
+    return updatedCompany;
+  }
+
 }

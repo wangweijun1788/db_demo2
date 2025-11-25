@@ -50,6 +50,20 @@ class EndpointCompany4 extends _i1.EndpointRef {
         'findAll',
         {},
       );
+
+  /// 更新一行数据
+  _i2.Future<_i3.Company4> updateRow(
+    int companyId,
+    String newName,
+  ) =>
+      caller.callServerEndpoint<_i3.Company4>(
+        'company4',
+        'updateRow',
+        {
+          'companyId': companyId,
+          'newName': newName,
+        },
+      );
 }
 
 /// {@category Endpoint}
