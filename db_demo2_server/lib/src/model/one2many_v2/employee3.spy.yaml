@@ -1,0 +1,5 @@
+class: Employee3
+table: employee3
+fields:
+  name: String
+  company: Company3?, relation

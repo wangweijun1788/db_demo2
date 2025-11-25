@@ -14,14 +14,18 @@ import 'package:serverpod/protocol.dart' as _i2;
 import 'greeting.dart' as _i3;
 import 'model/one2many/company2.dart' as _i4;
 import 'model/one2many/employee.dart' as _i5;
-import 'model/v1/address.dart' as _i6;
-import 'model/v1/company.dart' as _i7;
-import 'model/v1/user.dart' as _i8;
-import 'model/v2/user2.dart' as _i9;
-import 'package:db_demo2_server/src/generated/model/v1/address.dart' as _i10;
+import 'model/one2many_v2/company3.dart' as _i6;
+import 'model/one2many_v2/employee3.dart' as _i7;
+import 'model/v1/address.dart' as _i8;
+import 'model/v1/company.dart' as _i9;
+import 'model/v1/user.dart' as _i10;
+import 'model/v2/user2.dart' as _i11;
+import 'package:db_demo2_server/src/generated/model/v1/address.dart' as _i12;
 export 'greeting.dart';
 export 'model/one2many/company2.dart';
 export 'model/one2many/employee.dart';
+export 'model/one2many_v2/company3.dart';
+export 'model/one2many_v2/employee3.dart';
 export 'model/v1/address.dart';
 export 'model/v1/company.dart';
 export 'model/v1/user.dart';
@@ -150,6 +154,44 @@ class Protocol extends _i1.SerializationManagerServer {
       managed: true,
     ),
     _i2.TableDefinition(
+      name: 'company3',
+      dartName: 'Company3',
+      schema: 'public',
+      module: 'db_demo2',
+      columns: [
+        _i2.ColumnDefinition(
+          name: 'id',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'nextval(\'company3_id_seq\'::regclass)',
+        ),
+        _i2.ColumnDefinition(
+          name: 'name',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+      ],
+      foreignKeys: [],
+      indexes: [
+        _i2.IndexDefinition(
+          indexName: 'company3_pkey',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'id',
+            )
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: true,
+        )
+      ],
+      managed: true,
+    ),
+    _i2.TableDefinition(
       name: 'employee',
       dartName: 'Employee',
       schema: 'public',
@@ -190,6 +232,61 @@ class Protocol extends _i1.SerializationManagerServer {
       indexes: [
         _i2.IndexDefinition(
           indexName: 'employee_pkey',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'id',
+            )
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: true,
+        )
+      ],
+      managed: true,
+    ),
+    _i2.TableDefinition(
+      name: 'employee3',
+      dartName: 'Employee3',
+      schema: 'public',
+      module: 'db_demo2',
+      columns: [
+        _i2.ColumnDefinition(
+          name: 'id',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'nextval(\'employee3_id_seq\'::regclass)',
+        ),
+        _i2.ColumnDefinition(
+          name: 'name',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: 'companyId',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+      ],
+      foreignKeys: [
+        _i2.ForeignKeyDefinition(
+          constraintName: 'employee3_fk_0',
+          columns: ['companyId'],
+          referenceTable: 'company3',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _i2.ForeignKeyAction.noAction,
+          onDelete: _i2.ForeignKeyAction.noAction,
+          matchType: null,
+        )
+      ],
+      indexes: [
+        _i2.IndexDefinition(
+          indexName: 'employee3_pkey',
           tableSpace: null,
           elements: [
             _i2.IndexElementDefinition(
@@ -346,17 +443,23 @@ class Protocol extends _i1.SerializationManagerServer {
     if (t == _i5.Employee) {
       return _i5.Employee.fromJson(data) as T;
     }
-    if (t == _i6.Address) {
-      return _i6.Address.fromJson(data) as T;
+    if (t == _i6.Company3) {
+      return _i6.Company3.fromJson(data) as T;
     }
-    if (t == _i7.Company) {
-      return _i7.Company.fromJson(data) as T;
+    if (t == _i7.Employee3) {
+      return _i7.Employee3.fromJson(data) as T;
     }
-    if (t == _i8.User) {
-      return _i8.User.fromJson(data) as T;
+    if (t == _i8.Address) {
+      return _i8.Address.fromJson(data) as T;
     }
-    if (t == _i9.User2) {
-      return _i9.User2.fromJson(data) as T;
+    if (t == _i9.Company) {
+      return _i9.Company.fromJson(data) as T;
+    }
+    if (t == _i10.User) {
+      return _i10.User.fromJson(data) as T;
+    }
+    if (t == _i11.User2) {
+      return _i11.User2.fromJson(data) as T;
     }
     if (t == _i1.getType<_i3.Greeting?>()) {
       return (data != null ? _i3.Greeting.fromJson(data) : null) as T;
@@ -367,25 +470,31 @@ class Protocol extends _i1.SerializationManagerServer {
     if (t == _i1.getType<_i5.Employee?>()) {
       return (data != null ? _i5.Employee.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i6.Address?>()) {
-      return (data != null ? _i6.Address.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i6.Company3?>()) {
+      return (data != null ? _i6.Company3.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i7.Company?>()) {
-      return (data != null ? _i7.Company.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i7.Employee3?>()) {
+      return (data != null ? _i7.Employee3.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i8.User?>()) {
-      return (data != null ? _i8.User.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i8.Address?>()) {
+      return (data != null ? _i8.Address.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i9.User2?>()) {
-      return (data != null ? _i9.User2.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i9.Company?>()) {
+      return (data != null ? _i9.Company.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i10.User?>()) {
+      return (data != null ? _i10.User.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i11.User2?>()) {
+      return (data != null ? _i11.User2.fromJson(data) : null) as T;
     }
     if (t == _i1.getType<List<_i5.Employee>?>()) {
       return (data != null
           ? (data as List).map((e) => deserialize<_i5.Employee>(e)).toList()
           : null) as T;
     }
-    if (t == List<_i10.Address>) {
-      return (data as List).map((e) => deserialize<_i10.Address>(e)).toList()
+    if (t == List<_i12.Address>) {
+      return (data as List).map((e) => deserialize<_i12.Address>(e)).toList()
           as T;
     }
     try {
@@ -407,16 +516,22 @@ class Protocol extends _i1.SerializationManagerServer {
     if (data is _i5.Employee) {
       return 'Employee';
     }
-    if (data is _i6.Address) {
+    if (data is _i6.Company3) {
+      return 'Company3';
+    }
+    if (data is _i7.Employee3) {
+      return 'Employee3';
+    }
+    if (data is _i8.Address) {
       return 'Address';
     }
-    if (data is _i7.Company) {
+    if (data is _i9.Company) {
       return 'Company';
     }
-    if (data is _i8.User) {
+    if (data is _i10.User) {
       return 'User';
     }
-    if (data is _i9.User2) {
+    if (data is _i11.User2) {
       return 'User2';
     }
     className = _i2.Protocol().getClassNameForObject(data);
@@ -441,17 +556,23 @@ class Protocol extends _i1.SerializationManagerServer {
     if (dataClassName == 'Employee') {
       return deserialize<_i5.Employee>(data['data']);
     }
+    if (dataClassName == 'Company3') {
+      return deserialize<_i6.Company3>(data['data']);
+    }
+    if (dataClassName == 'Employee3') {
+      return deserialize<_i7.Employee3>(data['data']);
+    }
     if (dataClassName == 'Address') {
-      return deserialize<_i6.Address>(data['data']);
+      return deserialize<_i8.Address>(data['data']);
     }
     if (dataClassName == 'Company') {
-      return deserialize<_i7.Company>(data['data']);
+      return deserialize<_i9.Company>(data['data']);
     }
     if (dataClassName == 'User') {
-      return deserialize<_i8.User>(data['data']);
+      return deserialize<_i10.User>(data['data']);
     }
     if (dataClassName == 'User2') {
-      return deserialize<_i9.User2>(data['data']);
+      return deserialize<_i11.User2>(data['data']);
     }
     if (dataClassName.startsWith('serverpod.')) {
       data['className'] = dataClassName.substring(10);
@@ -473,14 +594,18 @@ class Protocol extends _i1.SerializationManagerServer {
         return _i4.Company2.t;
       case _i5.Employee:
         return _i5.Employee.t;
-      case _i6.Address:
-        return _i6.Address.t;
-      case _i7.Company:
-        return _i7.Company.t;
-      case _i8.User:
-        return _i8.User.t;
-      case _i9.User2:
-        return _i9.User2.t;
+      case _i6.Company3:
+        return _i6.Company3.t;
+      case _i7.Employee3:
+        return _i7.Employee3.t;
+      case _i8.Address:
+        return _i8.Address.t;
+      case _i9.Company:
+        return _i9.Company.t;
+      case _i10.User:
+        return _i10.User.t;
+      case _i11.User2:
+        return _i11.User2.t;
     }
     return null;
   }
