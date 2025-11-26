@@ -1,3 +1,10 @@
+company3:
+  - insertCompany3:
+  - findCompany3:
+employee3:
+  - insertEmployee3:
+  - findEmployee3:
+  - findEmployee3IncludeCompany3:
 company4:
   - insertRow:
   - insert:

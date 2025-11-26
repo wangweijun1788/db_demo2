@@ -11,14 +11,76 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:serverpod_client/serverpod_client.dart' as _i1;
 import 'dart:async' as _i2;
-import 'package:db_demo2_client/src/protocol/model/curd/company.dart' as _i3;
-import 'package:db_demo2_client/src/protocol/model/v2/user2.dart' as _i4;
+import 'package:db_demo2_client/src/protocol/model/one2many_v2/company3.dart'
+    as _i3;
+import 'package:db_demo2_client/src/protocol/model/one2many_v2/employee3.dart'
+    as _i4;
+import 'package:db_demo2_client/src/protocol/model/curd/company.dart' as _i5;
+import 'package:db_demo2_client/src/protocol/model/v2/user2.dart' as _i6;
 import 'package:db_demo2_client/src/protocol/model/one2many/employee.dart'
-    as _i5;
-import 'package:db_demo2_client/src/protocol/model/v1/address.dart' as _i6;
-import 'package:db_demo2_client/src/protocol/model/v1/user.dart' as _i7;
-import 'package:db_demo2_client/src/protocol/greeting.dart' as _i8;
-import 'protocol.dart' as _i9;
+    as _i7;
+import 'package:db_demo2_client/src/protocol/model/v1/address.dart' as _i8;
+import 'package:db_demo2_client/src/protocol/model/v1/user.dart' as _i9;
+import 'package:db_demo2_client/src/protocol/greeting.dart' as _i10;
+import 'protocol.dart' as _i11;
+
+/// {@category Endpoint}
+class EndpointCompany3 extends _i1.EndpointRef {
+  EndpointCompany3(_i1.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'company3';
+
+  _i2.Future<_i3.Company3> insertCompany3(String name) =>
+      caller.callServerEndpoint<_i3.Company3>(
+        'company3',
+        'insertCompany3',
+        {'name': name},
+      );
+
+  _i2.Future<_i3.Company3?> findCompany3(int companyId) =>
+      caller.callServerEndpoint<_i3.Company3?>(
+        'company3',
+        'findCompany3',
+        {'companyId': companyId},
+      );
+}
+
+/// {@category Endpoint}
+class EndpointEmployee3 extends _i1.EndpointRef {
+  EndpointEmployee3(_i1.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'employee3';
+
+  _i2.Future<_i4.Employee3> insertEmployee3(
+    String name,
+    int companyId,
+  ) =>
+      caller.callServerEndpoint<_i4.Employee3>(
+        'employee3',
+        'insertEmployee3',
+        {
+          'name': name,
+          'companyId': companyId,
+        },
+      );
+
+  _i2.Future<_i4.Employee3?> findEmployee3(int employee3Id) =>
+      caller.callServerEndpoint<_i4.Employee3?>(
+        'employee3',
+        'findEmployee3',
+        {'employee3Id': employee3Id},
+      );
+
+  /// 查找包含company的员工
+  _i2.Future<_i4.Employee3?> findEmployee3IncludeCompany3(int employee3Id) =>
+      caller.callServerEndpoint<_i4.Employee3?>(
+        'employee3',
+        'findEmployee3IncludeCompany3',
+        {'employee3Id': employee3Id},
+      );
+}
 
 /// {@category Endpoint}
 class EndpointCompany4 extends _i1.EndpointRef {
@@ -28,35 +90,35 @@ class EndpointCompany4 extends _i1.EndpointRef {
   String get name => 'company4';
 
   /// 插入一行数据
-  _i2.Future<_i3.Company4> insertRow(String name) =>
-      caller.callServerEndpoint<_i3.Company4>(
+  _i2.Future<_i5.Company4> insertRow(String name) =>
+      caller.callServerEndpoint<_i5.Company4>(
         'company4',
         'insertRow',
         {'name': name},
       );
 
   /// 插入多行数据
-  _i2.Future<List<_i3.Company4>> insert() =>
-      caller.callServerEndpoint<List<_i3.Company4>>(
+  _i2.Future<List<_i5.Company4>> insert() =>
+      caller.callServerEndpoint<List<_i5.Company4>>(
         'company4',
         'insert',
         {},
       );
 
   /// 查找所有数据
-  _i2.Future<List<_i3.Company4>> findAll() =>
-      caller.callServerEndpoint<List<_i3.Company4>>(
+  _i2.Future<List<_i5.Company4>> findAll() =>
+      caller.callServerEndpoint<List<_i5.Company4>>(
         'company4',
         'findAll',
         {},
       );
 
   /// 更新一行数据
-  _i2.Future<_i3.Company4> updateRow(
+  _i2.Future<_i5.Company4> updateRow(
     int companyId,
     String newName,
   ) =>
-      caller.callServerEndpoint<_i3.Company4>(
+      caller.callServerEndpoint<_i5.Company4>(
         'company4',
         'updateRow',
         {
@@ -66,8 +128,8 @@ class EndpointCompany4 extends _i1.EndpointRef {
       );
 
   /// 更新多行数据
-  _i2.Future<List<_i3.Company4>> update() =>
-      caller.callServerEndpoint<List<_i3.Company4>>(
+  _i2.Future<List<_i5.Company4>> update() =>
+      caller.callServerEndpoint<List<_i5.Company4>>(
         'company4',
         'update',
         {},
@@ -88,16 +150,16 @@ class EndpointUser2EndPoint extends _i1.EndpointRef {
   @override
   String get name => 'user2EndPoint';
 
-  _i2.Future<List<_i4.User2>> find() =>
-      caller.callServerEndpoint<List<_i4.User2>>(
+  _i2.Future<List<_i6.User2>> find() =>
+      caller.callServerEndpoint<List<_i6.User2>>(
         'user2EndPoint',
         'find',
         {},
       );
 
   /// 查找包含address的User2
-  _i2.Future<List<_i4.User2>> findAndIncludeAddress() =>
-      caller.callServerEndpoint<List<_i4.User2>>(
+  _i2.Future<List<_i6.User2>> findAndIncludeAddress() =>
+      caller.callServerEndpoint<List<_i6.User2>>(
         'user2EndPoint',
         'findAndIncludeAddress',
         {},
@@ -111,11 +173,11 @@ class EndpointEmployee extends _i1.EndpointRef {
   @override
   String get name => 'employee';
 
-  _i2.Future<_i5.Employee> insert(
+  _i2.Future<_i7.Employee> insert(
     String name, {
     int? companyId,
   }) =>
-      caller.callServerEndpoint<_i5.Employee>(
+      caller.callServerEndpoint<_i7.Employee>(
         'employee',
         'insert',
         {
@@ -132,15 +194,15 @@ class EndpointAddress extends _i1.EndpointRef {
   @override
   String get name => 'address';
 
-  _i2.Future<_i6.Address> insert(String street) =>
-      caller.callServerEndpoint<_i6.Address>(
+  _i2.Future<_i8.Address> insert(String street) =>
+      caller.callServerEndpoint<_i8.Address>(
         'address',
         'insert',
         {'street': street},
       );
 
-  _i2.Future<List<_i6.Address>> find() =>
-      caller.callServerEndpoint<List<_i6.Address>>(
+  _i2.Future<List<_i8.Address>> find() =>
+      caller.callServerEndpoint<List<_i8.Address>>(
         'address',
         'find',
         {},
@@ -154,8 +216,8 @@ class EndpointUser extends _i1.EndpointRef {
   @override
   String get name => 'user';
 
-  _i2.Future<_i7.User> insert(int addressId) =>
-      caller.callServerEndpoint<_i7.User>(
+  _i2.Future<_i9.User> insert(int addressId) =>
+      caller.callServerEndpoint<_i9.User>(
         'user',
         'insert',
         {'addressId': addressId},
@@ -169,15 +231,15 @@ class EndpointUser2 extends _i1.EndpointRef {
   @override
   String get name => 'user2';
 
-  _i2.Future<_i4.User2> insert(int addressId) =>
-      caller.callServerEndpoint<_i4.User2>(
+  _i2.Future<_i6.User2> insert(int addressId) =>
+      caller.callServerEndpoint<_i6.User2>(
         'user2',
         'insert',
         {'addressId': addressId},
       );
 
-  _i2.Future<_i4.User2?> find(int userId) =>
-      caller.callServerEndpoint<_i4.User2?>(
+  _i2.Future<_i6.User2?> find(int userId) =>
+      caller.callServerEndpoint<_i6.User2?>(
         'user2',
         'find',
         {'userId': userId},
@@ -194,8 +256,8 @@ class EndpointGreeting extends _i1.EndpointRef {
   String get name => 'greeting';
 
   /// Returns a personalized greeting message: "Hello {name}".
-  _i2.Future<_i8.Greeting> hello(String name) =>
-      caller.callServerEndpoint<_i8.Greeting>(
+  _i2.Future<_i10.Greeting> hello(String name) =>
+      caller.callServerEndpoint<_i10.Greeting>(
         'greeting',
         'hello',
         {'name': name},
@@ -218,7 +280,7 @@ class Client extends _i1.ServerpodClientShared {
     bool? disconnectStreamsOnLostInternetConnection,
   }) : super(
           host,
-          _i9.Protocol(),
+          _i11.Protocol(),
           securityContext: securityContext,
           authenticationKeyManager: authenticationKeyManager,
           streamingConnectionTimeout: streamingConnectionTimeout,
@@ -228,6 +290,8 @@ class Client extends _i1.ServerpodClientShared {
           disconnectStreamsOnLostInternetConnection:
               disconnectStreamsOnLostInternetConnection,
         ) {
+    company3 = EndpointCompany3(this);
+    employee3 = EndpointEmployee3(this);
     company4 = EndpointCompany4(this);
     user2EndPoint = EndpointUser2EndPoint(this);
     employee = EndpointEmployee(this);
@@ -236,6 +300,10 @@ class Client extends _i1.ServerpodClientShared {
     user2 = EndpointUser2(this);
     greeting = EndpointGreeting(this);
   }
+
+  late final EndpointCompany3 company3;
+
+  late final EndpointEmployee3 employee3;
 
   late final EndpointCompany4 company4;
 
@@ -253,6 +321,8 @@ class Client extends _i1.ServerpodClientShared {
 
   @override
   Map<String, _i1.EndpointRef> get endpointRefLookup => {
+        'company3': company3,
+        'employee3': employee3,
         'company4': company4,
         'user2EndPoint': user2EndPoint,
         'employee': employee,
