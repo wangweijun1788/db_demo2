@@ -17,12 +17,14 @@ import 'package:db_demo2_client/src/protocol/model/one2many_v2/employee3.dart'
     as _i4;
 import 'package:db_demo2_client/src/protocol/model/curd/company.dart' as _i5;
 import 'package:db_demo2_client/src/protocol/model/v2/user2.dart' as _i6;
-import 'package:db_demo2_client/src/protocol/model/one2many/employee.dart'
+import 'package:db_demo2_client/src/protocol/model/one2many/company2.dart'
     as _i7;
-import 'package:db_demo2_client/src/protocol/model/v1/address.dart' as _i8;
-import 'package:db_demo2_client/src/protocol/model/v1/user.dart' as _i9;
-import 'package:db_demo2_client/src/protocol/greeting.dart' as _i10;
-import 'protocol.dart' as _i11;
+import 'package:db_demo2_client/src/protocol/model/one2many/employee.dart'
+    as _i8;
+import 'package:db_demo2_client/src/protocol/model/v1/address.dart' as _i9;
+import 'package:db_demo2_client/src/protocol/model/v1/user.dart' as _i10;
+import 'package:db_demo2_client/src/protocol/greeting.dart' as _i11;
+import 'protocol.dart' as _i12;
 
 /// {@category Endpoint}
 class EndpointCompany3 extends _i1.EndpointRef {
@@ -182,23 +184,47 @@ class EndpointUser2EndPoint extends _i1.EndpointRef {
 }
 
 /// {@category Endpoint}
+class EndpointCompany2 extends _i1.EndpointRef {
+  EndpointCompany2(_i1.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'company2';
+
+  /// 插入一个 Company2
+  _i2.Future<_i7.Company2> insert(String name) =>
+      caller.callServerEndpoint<_i7.Company2>(
+        'company2',
+        'insert',
+        {'name': name},
+      );
+
+  /// 把员工添加到公司
+  _i2.Future<_i7.Company2> addEmployeeCompany2(
+    int companyId,
+    int employeeId,
+  ) =>
+      caller.callServerEndpoint<_i7.Company2>(
+        'company2',
+        'addEmployeeCompany2',
+        {
+          'companyId': companyId,
+          'employeeId': employeeId,
+        },
+      );
+}
+
+/// {@category Endpoint}
 class EndpointEmployee extends _i1.EndpointRef {
   EndpointEmployee(_i1.EndpointCaller caller) : super(caller);
 
   @override
   String get name => 'employee';
 
-  _i2.Future<_i7.Employee> insert(
-    String name, {
-    int? companyId,
-  }) =>
-      caller.callServerEndpoint<_i7.Employee>(
+  _i2.Future<_i8.Employee> insert(String name) =>
+      caller.callServerEndpoint<_i8.Employee>(
         'employee',
         'insert',
-        {
-          'name': name,
-          'companyId': companyId,
-        },
+        {'name': name},
       );
 }
 
@@ -209,15 +235,15 @@ class EndpointAddress extends _i1.EndpointRef {
   @override
   String get name => 'address';
 
-  _i2.Future<_i8.Address> insert(String street) =>
-      caller.callServerEndpoint<_i8.Address>(
+  _i2.Future<_i9.Address> insert(String street) =>
+      caller.callServerEndpoint<_i9.Address>(
         'address',
         'insert',
         {'street': street},
       );
 
-  _i2.Future<List<_i8.Address>> find() =>
-      caller.callServerEndpoint<List<_i8.Address>>(
+  _i2.Future<List<_i9.Address>> find() =>
+      caller.callServerEndpoint<List<_i9.Address>>(
         'address',
         'find',
         {},
@@ -231,8 +257,8 @@ class EndpointUser extends _i1.EndpointRef {
   @override
   String get name => 'user';
 
-  _i2.Future<_i9.User> insert(int addressId) =>
-      caller.callServerEndpoint<_i9.User>(
+  _i2.Future<_i10.User> insert(int addressId) =>
+      caller.callServerEndpoint<_i10.User>(
         'user',
         'insert',
         {'addressId': addressId},
@@ -271,8 +297,8 @@ class EndpointGreeting extends _i1.EndpointRef {
   String get name => 'greeting';
 
   /// Returns a personalized greeting message: "Hello {name}".
-  _i2.Future<_i10.Greeting> hello(String name) =>
-      caller.callServerEndpoint<_i10.Greeting>(
+  _i2.Future<_i11.Greeting> hello(String name) =>
+      caller.callServerEndpoint<_i11.Greeting>(
         'greeting',
         'hello',
         {'name': name},
@@ -295,7 +321,7 @@ class Client extends _i1.ServerpodClientShared {
     bool? disconnectStreamsOnLostInternetConnection,
   }) : super(
           host,
-          _i11.Protocol(),
+          _i12.Protocol(),
           securityContext: securityContext,
           authenticationKeyManager: authenticationKeyManager,
           streamingConnectionTimeout: streamingConnectionTimeout,
@@ -309,6 +335,7 @@ class Client extends _i1.ServerpodClientShared {
     employee3 = EndpointEmployee3(this);
     company4 = EndpointCompany4(this);
     user2EndPoint = EndpointUser2EndPoint(this);
+    company2 = EndpointCompany2(this);
     employee = EndpointEmployee(this);
     address = EndpointAddress(this);
     user = EndpointUser(this);
@@ -323,6 +350,8 @@ class Client extends _i1.ServerpodClientShared {
   late final EndpointCompany4 company4;
 
   late final EndpointUser2EndPoint user2EndPoint;
+
+  late final EndpointCompany2 company2;
 
   late final EndpointEmployee employee;
 
@@ -340,6 +369,7 @@ class Client extends _i1.ServerpodClientShared {
         'employee3': employee3,
         'company4': company4,
         'user2EndPoint': user2EndPoint,
+        'company2': company2,
         'employee': employee,
         'address': address,
         'user': user,

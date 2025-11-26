@@ -17,6 +17,9 @@ company4:
 user2EndPoint:
   - find:
   - findAndIncludeAddress:
+company2:
+  - insert:
+  - addEmployeeCompany2:
 employee:
   - insert:
 address:
