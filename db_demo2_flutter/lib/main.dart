@@ -2,6 +2,8 @@ import 'package:db_demo2_client/db_demo2_client.dart';
 import 'package:flutter/material.dart';
 import 'package:serverpod_flutter/serverpod_flutter.dart';
 
+import 'company3_employee3_manager.dart';
+
 /// Sets up a global client object that can be used to talk to the server from
 /// anywhere in our app. The client is generated from your server code
 /// and is set up to connect to a Serverpod running on a local server on
@@ -89,6 +91,14 @@ class MyHomePageState extends State<MyHomePage> {
     }
   }
 
+  void jumpCompany3Employee3Manager() {
+    // 跳转到新页面
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const Company3Employee3ManagerWidget()),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -107,7 +117,7 @@ class MyHomePageState extends State<MyHomePage> {
             Padding(
               padding: const EdgeInsets.only(bottom: 16.0),
               child: ElevatedButton(
-                onPressed: _callHello2,
+                onPressed: jumpCompany3Employee3Manager,
                 child: const Text('Send to Server'),
               ),
             ),
