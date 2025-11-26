@@ -87,6 +87,14 @@ class EndpointEmployee3 extends _i1.EndpointRef {
         'findEmployee3IncludeCompany3',
         {'employee3Id': employee3Id},
       );
+
+  /// 根据companyId查找所有的员工
+  _i2.Future<List<_i4.Employee3>> findEmployee3ByCompanyId(int companyId) =>
+      caller.callServerEndpoint<List<_i4.Employee3>>(
+        'employee3',
+        'findEmployee3ByCompanyId',
+        {'companyId': companyId},
+      );
 }
 
 /// {@category Endpoint}

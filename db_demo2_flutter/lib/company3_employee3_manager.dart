@@ -12,6 +12,7 @@ class Company3Employee3ManagerWidget extends StatefulWidget {
 
 class _Company3Employee3ManagerWidgetState extends State<Company3Employee3ManagerWidget> {
   final List<Company3> data = [];
+  final List<Employee3> employees = [];
   Company3? currentCompany3;
   final _textEditingController = TextEditingController();
   final _textEditingControllerEmployee = TextEditingController();
@@ -36,25 +37,56 @@ class _Company3Employee3ManagerWidgetState extends State<Company3Employee3Manage
   Expanded _buildLeft() {
     return Expanded(
       flex: 1,
-      child: Column(
+      child: Row(
         children: [
-          Padding(
-            padding: const EdgeInsets.only(bottom: 16.0),
-            child: ElevatedButton(
-              onPressed: _findALLCompany3,
-              child: const Text('查询所有公司'),
+          Expanded(
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 16.0),
+                  child: ElevatedButton(
+                    onPressed: _findALLCompany3,
+                    child: const Text('查询所有公司'),
+                  ),
+                ),
+                Expanded(
+                  child: ListView.builder(
+                      itemCount: data.length,
+                      itemBuilder: (context, index) {
+                        final item = data[index];
+                        return ListTile(title: Text('公司id=${item.id}'), subtitle: Text('name=${item.name}'), onTap: (){
+                          print("item = ${item}");
+                          currentCompany3 = item;
+                        },);
+                      }),
+                ),
+              ],
             ),
           ),
           Expanded(
-            child: ListView.builder(
-                itemCount: data.length,
-                itemBuilder: (context, index) {
-                  final item = data[index];
-                  return ListTile(title: Text('id=${item.id}'), subtitle: Text('name=${item.name}'), onTap: (){
-                    print("item = ${item}");
-                    currentCompany3 = item;
-                  },);
-                }),
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 16.0),
+                  child: ElevatedButton(
+                    onPressed: findEmployee3ByCompanyId,
+                    child: const Text('查询某公司下的所有员工'),
+                  ),
+                ),
+                Expanded(
+                  child: ListView.builder(
+                      itemCount: employees.length,
+                      itemBuilder: (context, index) {
+                        final item = employees[index];
+                        return ListTile(title: Text('员工id=${item.id}'), subtitle: Text('name=${item.name}, '
+                            '公司id=${item.companyId},name=${item.company?.name}'), onTap:
+                            (){
+                          print("item = ${item}");
+                        },);
+                      }),
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -154,6 +186,19 @@ class _Company3Employee3ManagerWidgetState extends State<Company3Employee3Manage
     } catch (e) {
       setState(() {
         _insertEmployeeResultMessage = '$e';
+      });
+    }
+  }
+
+  Future<void> findEmployee3ByCompanyId() async {
+    try {
+      final result = await client.employee3.findEmployee3ByCompanyId(currentCompany3!.id!);
+      print("result = ${result}");
+      employees.clear();
+      employees.addAll(result);
+      setState(() {});
+    } catch (e) {
+      setState(() {
       });
     }
   }

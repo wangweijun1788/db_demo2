@@ -6,6 +6,7 @@ employee3:
   - insertEmployee3:
   - findEmployee3:
   - findEmployee3IncludeCompany3:
+  - findEmployee3ByCompanyId:
 company4:
   - insertRow:
   - insert:
