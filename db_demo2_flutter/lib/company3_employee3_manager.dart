@@ -12,8 +12,11 @@ class Company3Employee3ManagerWidget extends StatefulWidget {
 
 class _Company3Employee3ManagerWidgetState extends State<Company3Employee3ManagerWidget> {
   final List<Company3> data = [];
+  Company3? currentCompany3;
   final _textEditingController = TextEditingController();
+  final _textEditingControllerEmployee = TextEditingController();
   String? _resultMessage;
+  String? _insertEmployeeResultMessage;
 
   @override
   Widget build(BuildContext context) {
@@ -32,27 +35,30 @@ class _Company3Employee3ManagerWidgetState extends State<Company3Employee3Manage
 
   Expanded _buildLeft() {
     return Expanded(
-          flex: 1,
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(bottom: 16.0),
-                child: ElevatedButton(
-                  onPressed: _findALLCompany3,
-                  child: const Text('查询所有公司'),
-                ),
-              ),
-
-              Expanded(
-                child: ListView.builder(
-                    itemCount: data.length,
-                    itemBuilder: (context, index) {
-                      return Text(data[index].toString());
-                    }),
-              ),
-            ],
+      flex: 1,
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(bottom: 16.0),
+            child: ElevatedButton(
+              onPressed: _findALLCompany3,
+              child: const Text('查询所有公司'),
+            ),
           ),
-        );
+          Expanded(
+            child: ListView.builder(
+                itemCount: data.length,
+                itemBuilder: (context, index) {
+                  final item = data[index];
+                  return ListTile(title: Text('id=${item.id}'), subtitle: Text('name=${item.name}'), onTap: (){
+                    print("item = ${item}");
+                    currentCompany3 = item;
+                  },);
+                }),
+          ),
+        ],
+      ),
+    );
   }
 
   Widget _buildRight() {
@@ -76,11 +82,34 @@ class _Company3Employee3ManagerWidgetState extends State<Company3Employee3Manage
                   child: const Text('新增公司'),
                 ),
               ),
+              Text(
+                _resultMessage ?? "",
+                style: TextStyle(color: Colors.red),
+              ),
             ],
           ),
-          Text(
-            _resultMessage ?? "",
-            style: TextStyle(color: Colors.red),
+          Text("#############################"),
+          Padding(
+            padding: const EdgeInsets.only(top: 16.0),
+            child: TextField(
+              controller: _textEditingControllerEmployee,
+              decoration: const InputDecoration(hintText: '请输入员工姓名'),
+            ),
+          ),
+          Row(
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(bottom: 16.0),
+                child: ElevatedButton(
+                  onPressed: _insertEmployee3,
+                  child: const Text('新增员工'),
+                ),
+              ),
+              Text(
+                _insertEmployeeResultMessage ?? "",
+                style: TextStyle(color: Colors.red),
+              ),
+            ],
           ),
         ],
       ),
@@ -107,11 +136,24 @@ class _Company3Employee3ManagerWidgetState extends State<Company3Employee3Manage
       print("result = ${result}");
       data.clear();
       data.addAll(result);
-      setState(() {
-      });
+      setState(() {});
     } catch (e) {
       setState(() {
         _resultMessage = '$e';
+      });
+    }
+  }
+
+  Future<void> _insertEmployee3() async {
+    try {
+      final result = await client.employee3.insertEmployee3(_textEditingControllerEmployee.text, currentCompany3!.id!);
+      print("result = ${result}");
+      setState(() {
+        _insertEmployeeResultMessage = result.toString();
+      });
+    } catch (e) {
+      setState(() {
+        _insertEmployeeResultMessage = '$e';
       });
     }
   }
