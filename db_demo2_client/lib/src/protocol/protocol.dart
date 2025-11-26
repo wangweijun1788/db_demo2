@@ -27,9 +27,11 @@ import 'model/v1/address.dart' as _i15;
 import 'model/v1/company.dart' as _i16;
 import 'model/v1/user.dart' as _i17;
 import 'model/v2/user2.dart' as _i18;
-import 'package:db_demo2_client/src/protocol/model/curd/company.dart' as _i19;
-import 'package:db_demo2_client/src/protocol/model/v2/user2.dart' as _i20;
-import 'package:db_demo2_client/src/protocol/model/v1/address.dart' as _i21;
+import 'package:db_demo2_client/src/protocol/model/one2many_v2/company3.dart'
+    as _i19;
+import 'package:db_demo2_client/src/protocol/model/curd/company.dart' as _i20;
+import 'package:db_demo2_client/src/protocol/model/v2/user2.dart' as _i21;
+import 'package:db_demo2_client/src/protocol/model/v1/address.dart' as _i22;
 export 'greeting.dart';
 export 'model/curd/company.dart';
 export 'model/many2many/course.dart';
@@ -194,16 +196,20 @@ class Protocol extends _i1.SerializationManager {
           ? (data as List).map((e) => deserialize<_i13.Cat>(e)).toList()
           : null) as T;
     }
-    if (t == List<_i19.Company4>) {
-      return (data as List).map((e) => deserialize<_i19.Company4>(e)).toList()
+    if (t == List<_i19.Company3>) {
+      return (data as List).map((e) => deserialize<_i19.Company3>(e)).toList()
           as T;
     }
-    if (t == List<_i20.User2>) {
-      return (data as List).map((e) => deserialize<_i20.User2>(e)).toList()
+    if (t == List<_i20.Company4>) {
+      return (data as List).map((e) => deserialize<_i20.Company4>(e)).toList()
           as T;
     }
-    if (t == List<_i21.Address>) {
-      return (data as List).map((e) => deserialize<_i21.Address>(e)).toList()
+    if (t == List<_i21.User2>) {
+      return (data as List).map((e) => deserialize<_i21.User2>(e)).toList()
+          as T;
+    }
+    if (t == List<_i22.Address>) {
+      return (data as List).map((e) => deserialize<_i22.Address>(e)).toList()
           as T;
     }
     return super.deserialize<T>(data, t);

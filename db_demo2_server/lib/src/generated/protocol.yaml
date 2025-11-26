@@ -1,6 +1,7 @@
 company3:
   - insertCompany3:
   - findCompany3:
+  - findAllCompany3:
 employee3:
   - insertEmployee3:
   - findEmployee3:

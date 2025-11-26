@@ -119,6 +119,16 @@ class Endpoints extends _i1.EndpointDispatch {
             params['companyId'],
           ),
         ),
+        'findAllCompany3': _i1.MethodConnector(
+          name: 'findAllCompany3',
+          params: {},
+          call: (
+            _i1.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['company3'] as _i2.Company3Endpoint)
+                  .findAllCompany3(session),
+        ),
       },
     );
     connectors['employee3'] = _i1.EndpointConnector(

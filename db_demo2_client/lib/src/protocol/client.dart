@@ -44,6 +44,13 @@ class EndpointCompany3 extends _i1.EndpointRef {
         'findCompany3',
         {'companyId': companyId},
       );
+
+  _i2.Future<List<_i3.Company3>> findAllCompany3() =>
+      caller.callServerEndpoint<List<_i3.Company3>>(
+        'company3',
+        'findAllCompany3',
+        {},
+      );
 }
 
 /// {@category Endpoint}

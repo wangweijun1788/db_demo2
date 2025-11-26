@@ -13,4 +13,9 @@ class Company3Endpoint extends Endpoint{
     return await Company3.db.findById(session, companyId);
   }
 
+
+  Future<List<Company3>> findAllCompany3(Session session) async {
+    return await Company3.db.find(session);
+  }
+
 }
