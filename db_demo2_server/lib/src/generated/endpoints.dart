@@ -364,8 +364,37 @@ class Endpoints extends _i1.EndpointDispatch {
             params['name'],
           ),
         ),
-        'addEmployeeCompany2': _i1.MethodConnector(
-          name: 'addEmployeeCompany2',
+        'findAllCompany2': _i1.MethodConnector(
+          name: 'findAllCompany2',
+          params: {},
+          call: (
+            _i1.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['company2'] as _i6.Company2Endpoint)
+                  .findAllCompany2(session),
+        ),
+        'findAllEmployeesByCompanyId': _i1.MethodConnector(
+          name: 'findAllEmployeesByCompanyId',
+          params: {
+            'companyId': _i1.ParameterDescription(
+              name: 'companyId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            )
+          },
+          call: (
+            _i1.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['company2'] as _i6.Company2Endpoint)
+                  .findAllEmployeesByCompanyId(
+            session,
+            params['companyId'],
+          ),
+        ),
+        'addEmployeeToCompany2': _i1.MethodConnector(
+          name: 'addEmployeeToCompany2',
           params: {
             'companyId': _i1.ParameterDescription(
               name: 'companyId',
@@ -383,9 +412,28 @@ class Endpoints extends _i1.EndpointDispatch {
             Map<String, dynamic> params,
           ) async =>
               (endpoints['company2'] as _i6.Company2Endpoint)
-                  .addEmployeeCompany2(
+                  .addEmployeeToCompany2(
             session,
             params['companyId'],
+            params['employeeId'],
+          ),
+        ),
+        'removeEmployeeFromCompany2': _i1.MethodConnector(
+          name: 'removeEmployeeFromCompany2',
+          params: {
+            'employeeId': _i1.ParameterDescription(
+              name: 'employeeId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            )
+          },
+          call: (
+            _i1.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['company2'] as _i6.Company2Endpoint)
+                  .removeEmployeeFromCompany2(
+            session,
             params['employeeId'],
           ),
         ),
@@ -412,7 +460,16 @@ class Endpoints extends _i1.EndpointDispatch {
             session,
             params['name'],
           ),
-        )
+        ),
+        'findAll': _i1.MethodConnector(
+          name: 'findAll',
+          params: {},
+          call: (
+            _i1.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['employee'] as _i7.EmployeeEndpoint).findAll(session),
+        ),
       },
     );
     connectors['address'] = _i1.EndpointConnector(

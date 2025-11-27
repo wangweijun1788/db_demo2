@@ -16,7 +16,7 @@ void main() {
         print("company2 = $company2");
         // expect(company2.name, 'jd');
 
-        final company22 = await endpoints.company2.addEmployeeCompany2(sessionBuilder,company2.id!, employee.id!);
+        final company22 = await endpoints.company2.addEmployeeToCompany2(sessionBuilder,company2.id!, employee.id!);
         print("update company22 = $company22");
       },
     );

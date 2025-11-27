@@ -698,7 +698,63 @@ class _Company2Endpoint {
     });
   }
 
-  _i3.Future<_i8.Company2> addEmployeeCompany2(
+  _i3.Future<List<_i8.Company2>> findAllCompany2(
+      _i1.TestSessionBuilder sessionBuilder) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+        endpoint: 'company2',
+        method: 'findAllCompany2',
+      );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'company2',
+          methodName: 'findAllCompany2',
+          parameters: _i1.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue = await (_localCallContext.method.call(
+          _localUniqueSession,
+          _localCallContext.arguments,
+        ) as _i3.Future<List<_i8.Company2>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<_i8.Company2?> findAllEmployeesByCompanyId(
+    _i1.TestSessionBuilder sessionBuilder,
+    int companyId,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+        endpoint: 'company2',
+        method: 'findAllEmployeesByCompanyId',
+      );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'company2',
+          methodName: 'findAllEmployeesByCompanyId',
+          parameters: _i1.testObjectToJson({'companyId': companyId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue = await (_localCallContext.method.call(
+          _localUniqueSession,
+          _localCallContext.arguments,
+        ) as _i3.Future<_i8.Company2?>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<_i8.Company2> addEmployeeToCompany2(
     _i1.TestSessionBuilder sessionBuilder,
     int companyId,
     int employeeId,
@@ -707,13 +763,13 @@ class _Company2Endpoint {
       var _localUniqueSession =
           (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
         endpoint: 'company2',
-        method: 'addEmployeeCompany2',
+        method: 'addEmployeeToCompany2',
       );
       try {
         var _localCallContext = await _endpointDispatch.getMethodCallContext(
           createSessionCallback: (_) => _localUniqueSession,
           endpointPath: 'company2',
-          methodName: 'addEmployeeCompany2',
+          methodName: 'addEmployeeToCompany2',
           parameters: _i1.testObjectToJson({
             'companyId': companyId,
             'employeeId': employeeId,
@@ -724,6 +780,35 @@ class _Company2Endpoint {
           _localUniqueSession,
           _localCallContext.arguments,
         ) as _i3.Future<_i8.Company2>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<void> removeEmployeeFromCompany2(
+    _i1.TestSessionBuilder sessionBuilder,
+    int employeeId,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+        endpoint: 'company2',
+        method: 'removeEmployeeFromCompany2',
+      );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'company2',
+          methodName: 'removeEmployeeFromCompany2',
+          parameters: _i1.testObjectToJson({'employeeId': employeeId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue = await (_localCallContext.method.call(
+          _localUniqueSession,
+          _localCallContext.arguments,
+        ) as _i3.Future<void>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -764,6 +849,33 @@ class _EmployeeEndpoint {
           _localUniqueSession,
           _localCallContext.arguments,
         ) as _i3.Future<_i9.Employee>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<List<_i9.Employee>> findAll(
+      _i1.TestSessionBuilder sessionBuilder) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+        endpoint: 'employee',
+        method: 'findAll',
+      );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'employee',
+          methodName: 'findAll',
+          parameters: _i1.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue = await (_localCallContext.method.call(
+          _localUniqueSession,
+          _localCallContext.arguments,
+        ) as _i3.Future<List<_i9.Employee>>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

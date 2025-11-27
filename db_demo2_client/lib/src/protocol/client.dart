@@ -198,18 +198,40 @@ class EndpointCompany2 extends _i1.EndpointRef {
         {'name': name},
       );
 
+  _i2.Future<List<_i7.Company2>> findAllCompany2() =>
+      caller.callServerEndpoint<List<_i7.Company2>>(
+        'company2',
+        'findAllCompany2',
+        {},
+      );
+
+  _i2.Future<_i7.Company2?> findAllEmployeesByCompanyId(int companyId) =>
+      caller.callServerEndpoint<_i7.Company2?>(
+        'company2',
+        'findAllEmployeesByCompanyId',
+        {'companyId': companyId},
+      );
+
   /// 把员工添加到公司
-  _i2.Future<_i7.Company2> addEmployeeCompany2(
+  _i2.Future<_i7.Company2> addEmployeeToCompany2(
     int companyId,
     int employeeId,
   ) =>
       caller.callServerEndpoint<_i7.Company2>(
         'company2',
-        'addEmployeeCompany2',
+        'addEmployeeToCompany2',
         {
           'companyId': companyId,
           'employeeId': employeeId,
         },
+      );
+
+  /// 从公司移除员工
+  _i2.Future<void> removeEmployeeFromCompany2(int employeeId) =>
+      caller.callServerEndpoint<void>(
+        'company2',
+        'removeEmployeeFromCompany2',
+        {'employeeId': employeeId},
       );
 }
 
@@ -225,6 +247,13 @@ class EndpointEmployee extends _i1.EndpointRef {
         'employee',
         'insert',
         {'name': name},
+      );
+
+  _i2.Future<List<_i8.Employee>> findAll() =>
+      caller.callServerEndpoint<List<_i8.Employee>>(
+        'employee',
+        'findAll',
+        {},
       );
 }
 

@@ -2,6 +2,7 @@ import 'package:db_demo2_client/db_demo2_client.dart';
 import 'package:flutter/material.dart';
 import 'package:serverpod_flutter/serverpod_flutter.dart';
 
+import 'company2_employee_manager.dart';
 import 'company3_employee3_manager.dart';
 
 /// Sets up a global client object that can be used to talk to the server from
@@ -91,11 +92,11 @@ class MyHomePageState extends State<MyHomePage> {
     }
   }
 
-  void jumpCompany3Employee3Manager() {
+  void jumpCompany3Employee3Manager(Widget target) {
     // 跳转到新页面
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => const Company3Employee3ManagerWidget()),
+      MaterialPageRoute(builder: (context) => target),
     );
   }
 
@@ -109,57 +110,25 @@ class MyHomePageState extends State<MyHomePage> {
           children: [
             Padding(
               padding: const EdgeInsets.only(bottom: 16.0),
-              child: TextField(
-                controller: _textEditingController,
-                decoration: const InputDecoration(hintText: 'Enter your name'),
+              child: ElevatedButton(
+                onPressed: () {
+                  jumpCompany3Employee3Manager(const Company3Employee3ManagerWidget());
+                },
+                child: const Text('一对多(多的一方持有一的那方的一个引用)'),
               ),
             ),
+
             Padding(
               padding: const EdgeInsets.only(bottom: 16.0),
               child: ElevatedButton(
-                onPressed: jumpCompany3Employee3Manager,
-                child: const Text('Send to Server'),
+                onPressed: () {
+                  jumpCompany3Employee3Manager(const Company2EmployeeManagerWidget());
+                },
+                child: const Text('一对多(一的那方持有多的那方的引用列表)'),
               ),
-            ),
-            ResultDisplay(
-              resultMessage: _resultMessage,
-              errorMessage: _errorMessage,
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-/// ResultDisplays shows the result of the call. Either the returned result
-/// from the `example.greeting` endpoint method or an error message.
-class ResultDisplay extends StatelessWidget {
-  final String? resultMessage;
-  final String? errorMessage;
-
-  const ResultDisplay({super.key, this.resultMessage, this.errorMessage});
-
-  @override
-  Widget build(BuildContext context) {
-    String text;
-    Color backgroundColor;
-    if (errorMessage != null) {
-      backgroundColor = Colors.red[300]!;
-      text = errorMessage!;
-    } else if (resultMessage != null) {
-      backgroundColor = Colors.green[300]!;
-      text = resultMessage!;
-    } else {
-      backgroundColor = Colors.grey[300]!;
-      text = 'No server response yet.';
-    }
-
-    return ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 50),
-      child: Container(
-        color: backgroundColor,
-        child: Center(child: Text(text)),
       ),
     );
   }

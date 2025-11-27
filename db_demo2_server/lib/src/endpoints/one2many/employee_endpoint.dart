@@ -6,4 +6,8 @@ class EmployeeEndpoint extends Endpoint {
     final employee = Employee(name: name);
     return await Employee.db.insertRow(session, employee);
   }
+
+  Future<List<Employee>> findAll(Session session) async {
+    return await Employee.db.find(session);
+  }
 }

@@ -19,9 +19,13 @@ user2EndPoint:
   - findAndIncludeAddress:
 company2:
   - insert:
-  - addEmployeeCompany2:
+  - findAllCompany2:
+  - findAllEmployeesByCompanyId:
+  - addEmployeeToCompany2:
+  - removeEmployeeFromCompany2:
 employee:
   - insert:
+  - findAll:
 address:
   - insert:
   - find:

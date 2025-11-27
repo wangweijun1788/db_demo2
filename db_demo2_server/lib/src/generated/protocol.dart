@@ -34,7 +34,11 @@ import 'package:db_demo2_server/src/generated/model/one2many_v2/employee3.dart'
     as _i21;
 import 'package:db_demo2_server/src/generated/model/curd/company.dart' as _i22;
 import 'package:db_demo2_server/src/generated/model/v2/user2.dart' as _i23;
-import 'package:db_demo2_server/src/generated/model/v1/address.dart' as _i24;
+import 'package:db_demo2_server/src/generated/model/one2many/company2.dart'
+    as _i24;
+import 'package:db_demo2_server/src/generated/model/one2many/employee.dart'
+    as _i25;
+import 'package:db_demo2_server/src/generated/model/v1/address.dart' as _i26;
 export 'greeting.dart';
 export 'model/curd/company.dart';
 export 'model/many2many/course.dart';
@@ -1066,8 +1070,16 @@ class Protocol extends _i1.SerializationManagerServer {
       return (data as List).map((e) => deserialize<_i23.User2>(e)).toList()
           as T;
     }
-    if (t == List<_i24.Address>) {
-      return (data as List).map((e) => deserialize<_i24.Address>(e)).toList()
+    if (t == List<_i24.Company2>) {
+      return (data as List).map((e) => deserialize<_i24.Company2>(e)).toList()
+          as T;
+    }
+    if (t == List<_i25.Employee>) {
+      return (data as List).map((e) => deserialize<_i25.Employee>(e)).toList()
+          as T;
+    }
+    if (t == List<_i26.Address>) {
+      return (data as List).map((e) => deserialize<_i26.Address>(e)).toList()
           as T;
     }
     try {
