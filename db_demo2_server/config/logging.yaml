@@ -1,0 +1,94 @@
+# ========================================
+# Serverpod Logging Configuration Template
+# Version: For Serverpod 2.9.2
+# ========================================
+
+# Logging levels:
+# trace < debug < info < warning < error < fatal
+
+# ----------------------------------------
+# Debug environment (serverpod run --mode debug)
+# ----------------------------------------
+debug:
+  logSettings:
+    # General debug log
+    debug:
+      enabled: true
+      level: debug
+
+    # Database SQL logs (ORM-generated SQL, raw SQL, relations, joins)
+    database:
+      enabled: true
+      level: debug
+      # outputTo: console        # (default)
+      # outputTo: file           # enable if you want file output
+      # file: logs/db_debug.log  # file path
+
+    # ORM logs — building queries, includes, generated SQL
+    orm:
+      enabled: true
+      level: debug
+
+    # Query profiling (execution time)
+    performance:
+      enabled: true
+      level: debug
+
+    # Server errors
+    error:
+      enabled: true
+      level: error
+
+# ----------------------------------------
+# Development environment (serverpod run --mode development)
+# ----------------------------------------
+development:
+  logSettings:
+    debug:
+      enabled: true
+      level: debug
+
+    database:
+      enabled: true
+      level: debug
+      # outputTo: console
+      outputTo: file
+      file: logs/db_dev.log
+
+    orm:
+      enabled: true
+      level: debug
+
+    performance:
+      enabled: true
+      level: debug
+
+    error:
+      enabled: true
+      level: error
+
+# ----------------------------------------
+# Production environment (NEVER enable full SQL logging here)
+# ----------------------------------------
+production:
+  logSettings:
+    debug:
+      enabled: false
+      level: info
+
+    # Minimal logging for safety
+    database:
+      enabled: false
+      level: warning
+
+    orm:
+      enabled: false
+      level: warning
+
+    performance:
+      enabled: false
+      level: warning
+
+    error:
+      enabled: true
+      level: error
