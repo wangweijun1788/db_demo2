@@ -31,8 +31,14 @@ address:
   - find:
 user:
   - insert:
+  - findByUserId:
 user2:
   - insert:
   - find:
+  - findByUserIdIncludeAddress:
+user3:
+  - insert:
+  - updateUserAddress:
+  - findByUserIdIncludeAddress:
 greeting:
   - hello:

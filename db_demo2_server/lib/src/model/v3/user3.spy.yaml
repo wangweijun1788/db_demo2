@@ -1,0 +1,9 @@
+class: User3
+table: user3
+fields:
+  # optional 可以为空的外键
+  address: Address?, relation(optional)
+indexes:
+  user3_address_unique_index:
+    fields: addressId
+    unique: true

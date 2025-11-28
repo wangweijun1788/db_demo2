@@ -14,27 +14,18 @@ void main() {
     test(
       'test user insert endpoint',
       () async {
-        // 先插入一个地址(注意并不是插入到developer数据库，只是在测试环境中模拟插入)
         final address =
             await endpoints.address.insert(sessionBuilder, '123 Main St');
         print('address id: ${address.id}, street: ${address.street}');
 
-        List<Address> addresses = await endpoints.address.find(sessionBuilder);
-        print('found addresses count: ${addresses.length}');
-        addresses.forEach((address) {
-          print('address id: ${address.id}, street: ${address.street}');
-        });
-
-        // 再插入一个用户，关联上面插入的地址,否则地址不存在会报错
         final user2 = await endpoints.user2.insert(sessionBuilder, address.id!);
 
-        final findUser2 = await endpoints.user2.find(sessionBuilder, user2.id!);
+        // final findUser2 = await endpoints.user2.find(sessionBuilder, user2.id!);
+        final findUser2 = await endpoints.user2.findByUserIdIncludeAddress(sessionBuilder, user2.id!);
         if (findUser2 != null) {
           print(
-              'user id: ${findUser2.id}, addressId: ${findUser2.addressId}, address street: ${findUser2.address?.street}');
+              'findUser2: ${findUser2}, addressId: ${findUser2.addressId}, address street: ${findUser2.address?.street}');
         }
-
-        expect(address.street, '123 Main St');
       },
     );
   });

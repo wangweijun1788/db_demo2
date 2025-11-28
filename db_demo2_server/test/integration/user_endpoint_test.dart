@@ -29,6 +29,13 @@ void main() {
         final user = await endpoints.user.insert(sessionBuilder, address.id!);
         print('user id: ${user.id}, addressId: ${user.addressId}');
         expect(address.street, '123 Main St');
+        // print("使用同一个地址,插入另一个用户, crash");
+        // final sameUser = await endpoints.user.insert(sessionBuilder, address.id!);
+
+
+        final user2 = await endpoints.user.findByUserId(sessionBuilder, user.id!);
+        print('查询表: user2 id: ${user2?.id}, addressId: ${user2?.addressId}');
+
       },
     );
   });

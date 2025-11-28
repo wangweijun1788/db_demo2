@@ -4,6 +4,7 @@ import 'package:serverpod_flutter/serverpod_flutter.dart';
 
 import 'company2_employee_manager.dart';
 import 'company3_employee3_manager.dart';
+import 'one2one.dart';
 
 /// Sets up a global client object that can be used to talk to the server from
 /// anywhere in our app. The client is generated from your server code
@@ -108,6 +109,16 @@ class MyHomePageState extends State<MyHomePage> {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
+            Padding(
+              padding: const EdgeInsets.only(bottom: 16.0),
+              child: ElevatedButton(
+                onPressed: () {
+                  jumpCompany3Employee3Manager(const One2oneWidget());
+                },
+                child: const Text('一对一(不可选)'),
+              ),
+            ),
+
             Padding(
               padding: const EdgeInsets.only(bottom: 16.0),
               child: ElevatedButton(

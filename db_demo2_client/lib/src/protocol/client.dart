@@ -23,8 +23,9 @@ import 'package:db_demo2_client/src/protocol/model/one2many/employee.dart'
     as _i8;
 import 'package:db_demo2_client/src/protocol/model/v1/address.dart' as _i9;
 import 'package:db_demo2_client/src/protocol/model/v1/user.dart' as _i10;
-import 'package:db_demo2_client/src/protocol/greeting.dart' as _i11;
-import 'protocol.dart' as _i12;
+import 'package:db_demo2_client/src/protocol/model/v3/user3.dart' as _i11;
+import 'package:db_demo2_client/src/protocol/greeting.dart' as _i12;
+import 'protocol.dart' as _i13;
 
 /// {@category Endpoint}
 class EndpointCompany3 extends _i1.EndpointRef {
@@ -292,6 +293,13 @@ class EndpointUser extends _i1.EndpointRef {
         'insert',
         {'addressId': addressId},
       );
+
+  _i2.Future<_i10.User?> findByUserId(int userId) =>
+      caller.callServerEndpoint<_i10.User?>(
+        'user',
+        'findByUserId',
+        {'userId': userId},
+      );
 }
 
 /// {@category Endpoint}
@@ -314,6 +322,48 @@ class EndpointUser2 extends _i1.EndpointRef {
         'find',
         {'userId': userId},
       );
+
+  _i2.Future<_i6.User2?> findByUserIdIncludeAddress(int userId) =>
+      caller.callServerEndpoint<_i6.User2?>(
+        'user2',
+        'findByUserIdIncludeAddress',
+        {'userId': userId},
+      );
+}
+
+/// {@category Endpoint}
+class EndpointUser3 extends _i1.EndpointRef {
+  EndpointUser3(_i1.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'user3';
+
+  _i2.Future<_i11.User3> insert({int? addressId}) =>
+      caller.callServerEndpoint<_i11.User3>(
+        'user3',
+        'insert',
+        {'addressId': addressId},
+      );
+
+  _i2.Future<_i11.User3?> updateUserAddress(
+    int userId,
+    int addressId,
+  ) =>
+      caller.callServerEndpoint<_i11.User3?>(
+        'user3',
+        'updateUserAddress',
+        {
+          'userId': userId,
+          'addressId': addressId,
+        },
+      );
+
+  _i2.Future<_i11.User3?> findByUserIdIncludeAddress(int userId) =>
+      caller.callServerEndpoint<_i11.User3?>(
+        'user3',
+        'findByUserIdIncludeAddress',
+        {'userId': userId},
+      );
 }
 
 /// This is an example endpoint that returns a greeting message through
@@ -326,8 +376,8 @@ class EndpointGreeting extends _i1.EndpointRef {
   String get name => 'greeting';
 
   /// Returns a personalized greeting message: "Hello {name}".
-  _i2.Future<_i11.Greeting> hello(String name) =>
-      caller.callServerEndpoint<_i11.Greeting>(
+  _i2.Future<_i12.Greeting> hello(String name) =>
+      caller.callServerEndpoint<_i12.Greeting>(
         'greeting',
         'hello',
         {'name': name},
@@ -350,7 +400,7 @@ class Client extends _i1.ServerpodClientShared {
     bool? disconnectStreamsOnLostInternetConnection,
   }) : super(
           host,
-          _i12.Protocol(),
+          _i13.Protocol(),
           securityContext: securityContext,
           authenticationKeyManager: authenticationKeyManager,
           streamingConnectionTimeout: streamingConnectionTimeout,
@@ -369,6 +419,7 @@ class Client extends _i1.ServerpodClientShared {
     address = EndpointAddress(this);
     user = EndpointUser(this);
     user2 = EndpointUser2(this);
+    user3 = EndpointUser3(this);
     greeting = EndpointGreeting(this);
   }
 
@@ -390,6 +441,8 @@ class Client extends _i1.ServerpodClientShared {
 
   late final EndpointUser2 user2;
 
+  late final EndpointUser3 user3;
+
   late final EndpointGreeting greeting;
 
   @override
@@ -403,6 +456,7 @@ class Client extends _i1.ServerpodClientShared {
         'address': address,
         'user': user,
         'user2': user2,
+        'user3': user3,
         'greeting': greeting,
       };
 

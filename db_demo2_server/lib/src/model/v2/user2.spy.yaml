@@ -1,7 +1,7 @@
 class: User2
 table: user2
 fields:
-  # Foreign key field
+  # Foreign key field, 引用的是一个对象，生成的表中,是这个对象的id, 而且id不能为null,model中也存在这个id
   address: Address?, relation
 indexes:
   user2_address_unique_index:

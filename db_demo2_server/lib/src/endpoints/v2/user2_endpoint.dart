@@ -19,4 +19,13 @@ class User2Endpoint extends Endpoint {
     print('server find user2: $user2, address = ${user2?.address}');
     return user2;
   }
+
+  Future<User2?> findByUserIdIncludeAddress(Session session, int userId) async {
+    final user2 = await User2.db.findById(session, userId, include:User2.include(
+      address: Address.include()
+    ));
+    // 注意这里的关联查询,address 依然为null
+    print('server find user2: $user2, address = ${user2?.address}');
+    return user2;
+  }
 }

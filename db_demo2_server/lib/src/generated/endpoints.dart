@@ -19,7 +19,8 @@ import '../endpoints/one2many/employee_endpoint.dart' as _i7;
 import '../endpoints/v1/address_endpoint.dart' as _i8;
 import '../endpoints/v1/user_endpoint.dart' as _i9;
 import '../endpoints/v2/user2_endpoint.dart' as _i10;
-import '../greeting_endpoint.dart' as _i11;
+import '../endpoints/v3/user3_endpoint.dart' as _i11;
+import '../greeting_endpoint.dart' as _i12;
 
 class Endpoints extends _i1.EndpointDispatch {
   @override
@@ -79,7 +80,13 @@ class Endpoints extends _i1.EndpointDispatch {
           'user2',
           null,
         ),
-      'greeting': _i11.GreetingEndpoint()
+      'user3': _i11.User3Endpoint()
+        ..initialize(
+          server,
+          'user3',
+          null,
+        ),
+      'greeting': _i12.GreetingEndpoint()
         ..initialize(
           server,
           'greeting',
@@ -526,7 +533,25 @@ class Endpoints extends _i1.EndpointDispatch {
             session,
             params['addressId'],
           ),
-        )
+        ),
+        'findByUserId': _i1.MethodConnector(
+          name: 'findByUserId',
+          params: {
+            'userId': _i1.ParameterDescription(
+              name: 'userId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            )
+          },
+          call: (
+            _i1.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['user'] as _i9.UserEndpoint).findByUserId(
+            session,
+            params['userId'],
+          ),
+        ),
       },
     );
     connectors['user2'] = _i1.EndpointConnector(
@@ -569,6 +594,92 @@ class Endpoints extends _i1.EndpointDispatch {
             params['userId'],
           ),
         ),
+        'findByUserIdIncludeAddress': _i1.MethodConnector(
+          name: 'findByUserIdIncludeAddress',
+          params: {
+            'userId': _i1.ParameterDescription(
+              name: 'userId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            )
+          },
+          call: (
+            _i1.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['user2'] as _i10.User2Endpoint)
+                  .findByUserIdIncludeAddress(
+            session,
+            params['userId'],
+          ),
+        ),
+      },
+    );
+    connectors['user3'] = _i1.EndpointConnector(
+      name: 'user3',
+      endpoint: endpoints['user3']!,
+      methodConnectors: {
+        'insert': _i1.MethodConnector(
+          name: 'insert',
+          params: {
+            'addressId': _i1.ParameterDescription(
+              name: 'addressId',
+              type: _i1.getType<int?>(),
+              nullable: true,
+            )
+          },
+          call: (
+            _i1.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['user3'] as _i11.User3Endpoint).insert(
+            session,
+            addressId: params['addressId'],
+          ),
+        ),
+        'updateUserAddress': _i1.MethodConnector(
+          name: 'updateUserAddress',
+          params: {
+            'userId': _i1.ParameterDescription(
+              name: 'userId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+            'addressId': _i1.ParameterDescription(
+              name: 'addressId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call: (
+            _i1.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['user3'] as _i11.User3Endpoint).updateUserAddress(
+            session,
+            params['userId'],
+            params['addressId'],
+          ),
+        ),
+        'findByUserIdIncludeAddress': _i1.MethodConnector(
+          name: 'findByUserIdIncludeAddress',
+          params: {
+            'userId': _i1.ParameterDescription(
+              name: 'userId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            )
+          },
+          call: (
+            _i1.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['user3'] as _i11.User3Endpoint)
+                  .findByUserIdIncludeAddress(
+            session,
+            params['userId'],
+          ),
+        ),
       },
     );
     connectors['greeting'] = _i1.EndpointConnector(
@@ -588,7 +699,7 @@ class Endpoints extends _i1.EndpointDispatch {
             _i1.Session session,
             Map<String, dynamic> params,
           ) async =>
-              (endpoints['greeting'] as _i11.GreetingEndpoint).hello(
+              (endpoints['greeting'] as _i12.GreetingEndpoint).hello(
             session,
             params['name'],
           ),

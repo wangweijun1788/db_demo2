@@ -1,9 +1,10 @@
 class: User
 table: user
 fields:
-  # Foreign key field
+  # Foreign key field, int不为null, 所以插入实例化User的时候, addressId不能为空
   addressId: int, relation(parent=address)
 indexes:
   user_address_unique_index:
     fields: addressId
+    # 外键唯一约束,所以是一对一关系, 如果没有唯一约束,那就是一对多关系
     unique: true
