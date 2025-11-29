@@ -17,16 +17,22 @@ import 'package:db_demo2_client/src/protocol/model/one2many_v2/employee3.dart'
     as _i4;
 import 'package:db_demo2_client/src/protocol/model/curd/company.dart' as _i5;
 import 'package:db_demo2_client/src/protocol/model/v2/user2.dart' as _i6;
-import 'package:db_demo2_client/src/protocol/model/one2many/company2.dart'
+import 'package:db_demo2_client/src/protocol/model/many2many/course.dart'
     as _i7;
-import 'package:db_demo2_client/src/protocol/model/one2many/employee.dart'
+import 'package:db_demo2_client/src/protocol/model/many2many/enrollment.dart'
     as _i8;
-import 'package:db_demo2_client/src/protocol/model/v1/address.dart' as _i9;
-import 'package:db_demo2_client/src/protocol/model/v1/user.dart' as _i10;
-import 'package:db_demo2_client/src/protocol/model/v3/user3.dart' as _i11;
-import 'package:db_demo2_client/src/protocol/model/v4/user4.dart' as _i12;
-import 'package:db_demo2_client/src/protocol/greeting.dart' as _i13;
-import 'protocol.dart' as _i14;
+import 'package:db_demo2_client/src/protocol/model/many2many/student.dart'
+    as _i9;
+import 'package:db_demo2_client/src/protocol/model/one2many/company2.dart'
+    as _i10;
+import 'package:db_demo2_client/src/protocol/model/one2many/employee.dart'
+    as _i11;
+import 'package:db_demo2_client/src/protocol/model/v1/address.dart' as _i12;
+import 'package:db_demo2_client/src/protocol/model/v1/user.dart' as _i13;
+import 'package:db_demo2_client/src/protocol/model/v3/user3.dart' as _i14;
+import 'package:db_demo2_client/src/protocol/model/v4/user4.dart' as _i15;
+import 'package:db_demo2_client/src/protocol/greeting.dart' as _i16;
+import 'protocol.dart' as _i17;
 
 /// {@category Endpoint}
 class EndpointCompany3 extends _i1.EndpointRef {
@@ -186,6 +192,139 @@ class EndpointUser2EndPoint extends _i1.EndpointRef {
 }
 
 /// {@category Endpoint}
+class EndpointCourse extends _i1.EndpointRef {
+  EndpointCourse(_i1.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'course';
+
+  _i2.Future<_i7.Course> insert(String name) =>
+      caller.callServerEndpoint<_i7.Course>(
+        'course',
+        'insert',
+        {'name': name},
+      );
+
+  _i2.Future<List<_i7.Course>> findAll() =>
+      caller.callServerEndpoint<List<_i7.Course>>(
+        'course',
+        'findAll',
+        {},
+      );
+}
+
+/// {@category Endpoint}
+class EndpointEnrollment extends _i1.EndpointRef {
+  EndpointEnrollment(_i1.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'enrollment';
+
+  _i2.Future<_i8.Enrollment> insert(
+    int studentId,
+    int courseId,
+  ) =>
+      caller.callServerEndpoint<_i8.Enrollment>(
+        'enrollment',
+        'insert',
+        {
+          'studentId': studentId,
+          'courseId': courseId,
+        },
+      );
+
+  /// 从某一个课程删除某一个学生
+  _i2.Future<void> deleteEnrollmentByStudentIdAndCourseId(
+    int studentId,
+    int courseId,
+  ) =>
+      caller.callServerEndpoint<void>(
+        'enrollment',
+        'deleteEnrollmentByStudentIdAndCourseId',
+        {
+          'studentId': studentId,
+          'courseId': courseId,
+        },
+      );
+
+  _i2.Future<List<_i8.Enrollment>> findAll() =>
+      caller.callServerEndpoint<List<_i8.Enrollment>>(
+        'enrollment',
+        'findAll',
+        {},
+      );
+
+  /// 查询某个学生的所有课程
+  _i2.Future<List<_i8.Enrollment>> findEnrollmentByStudentId(int studentId) =>
+      caller.callServerEndpoint<List<_i8.Enrollment>>(
+        'enrollment',
+        'findEnrollmentByStudentId',
+        {'studentId': studentId},
+      );
+
+  _i2.Future<List<_i8.Enrollment>> findEnrollmentIncludeCourseByStudentId(
+          int studentId) =>
+      caller.callServerEndpoint<List<_i8.Enrollment>>(
+        'enrollment',
+        'findEnrollmentIncludeCourseByStudentId',
+        {'studentId': studentId},
+      );
+
+  /// 查询某个学生的所有课程
+  _i2.Future<List<_i7.Course>> findCourseByStudentId(int studentId) =>
+      caller.callServerEndpoint<List<_i7.Course>>(
+        'enrollment',
+        'findCourseByStudentId',
+        {'studentId': studentId},
+      );
+
+  /// 删除某个学生的所有课程
+  _i2.Future<void> deleteEnrollmentByStudentId(int studentId) =>
+      caller.callServerEndpoint<void>(
+        'enrollment',
+        'deleteEnrollmentByStudentId',
+        {'studentId': studentId},
+      );
+
+  /// 查询某个课程的所有学生
+  _i2.Future<List<_i9.Student>> findStudentByCourseId(int courseId) =>
+      caller.callServerEndpoint<List<_i9.Student>>(
+        'enrollment',
+        'findStudentByCourseId',
+        {'courseId': courseId},
+      );
+}
+
+/// {@category Endpoint}
+class EndpointStudent extends _i1.EndpointRef {
+  EndpointStudent(_i1.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'student';
+
+  _i2.Future<_i9.Student> insert(String name) =>
+      caller.callServerEndpoint<_i9.Student>(
+        'student',
+        'insert',
+        {'name': name},
+      );
+
+  _i2.Future<List<_i9.Student>> findAll() =>
+      caller.callServerEndpoint<List<_i9.Student>>(
+        'student',
+        'findAll',
+        {},
+      );
+
+  _i2.Future<_i9.Student> delete(int userId) =>
+      caller.callServerEndpoint<_i9.Student>(
+        'student',
+        'delete',
+        {'userId': userId},
+      );
+}
+
+/// {@category Endpoint}
 class EndpointCompany2 extends _i1.EndpointRef {
   EndpointCompany2(_i1.EndpointCaller caller) : super(caller);
 
@@ -193,33 +332,33 @@ class EndpointCompany2 extends _i1.EndpointRef {
   String get name => 'company2';
 
   /// 插入一个 Company2
-  _i2.Future<_i7.Company2> insert(String name) =>
-      caller.callServerEndpoint<_i7.Company2>(
+  _i2.Future<_i10.Company2> insert(String name) =>
+      caller.callServerEndpoint<_i10.Company2>(
         'company2',
         'insert',
         {'name': name},
       );
 
-  _i2.Future<List<_i7.Company2>> findAllCompany2() =>
-      caller.callServerEndpoint<List<_i7.Company2>>(
+  _i2.Future<List<_i10.Company2>> findAllCompany2() =>
+      caller.callServerEndpoint<List<_i10.Company2>>(
         'company2',
         'findAllCompany2',
         {},
       );
 
-  _i2.Future<_i7.Company2?> findAllEmployeesByCompanyId(int companyId) =>
-      caller.callServerEndpoint<_i7.Company2?>(
+  _i2.Future<_i10.Company2?> findAllEmployeesByCompanyId(int companyId) =>
+      caller.callServerEndpoint<_i10.Company2?>(
         'company2',
         'findAllEmployeesByCompanyId',
         {'companyId': companyId},
       );
 
   /// 把员工添加到公司
-  _i2.Future<_i7.Company2> addEmployeeToCompany2(
+  _i2.Future<_i10.Company2> addEmployeeToCompany2(
     int companyId,
     int employeeId,
   ) =>
-      caller.callServerEndpoint<_i7.Company2>(
+      caller.callServerEndpoint<_i10.Company2>(
         'company2',
         'addEmployeeToCompany2',
         {
@@ -244,15 +383,15 @@ class EndpointEmployee extends _i1.EndpointRef {
   @override
   String get name => 'employee';
 
-  _i2.Future<_i8.Employee> insert(String name) =>
-      caller.callServerEndpoint<_i8.Employee>(
+  _i2.Future<_i11.Employee> insert(String name) =>
+      caller.callServerEndpoint<_i11.Employee>(
         'employee',
         'insert',
         {'name': name},
       );
 
-  _i2.Future<List<_i8.Employee>> findAll() =>
-      caller.callServerEndpoint<List<_i8.Employee>>(
+  _i2.Future<List<_i11.Employee>> findAll() =>
+      caller.callServerEndpoint<List<_i11.Employee>>(
         'employee',
         'findAll',
         {},
@@ -266,22 +405,22 @@ class EndpointAddress extends _i1.EndpointRef {
   @override
   String get name => 'address';
 
-  _i2.Future<_i9.Address> insert(String street) =>
-      caller.callServerEndpoint<_i9.Address>(
+  _i2.Future<_i12.Address> insert(String street) =>
+      caller.callServerEndpoint<_i12.Address>(
         'address',
         'insert',
         {'street': street},
       );
 
-  _i2.Future<List<_i9.Address>> find() =>
-      caller.callServerEndpoint<List<_i9.Address>>(
+  _i2.Future<List<_i12.Address>> find() =>
+      caller.callServerEndpoint<List<_i12.Address>>(
         'address',
         'find',
         {},
       );
 
-  _i2.Future<_i9.Address> delete(int addressId) =>
-      caller.callServerEndpoint<_i9.Address>(
+  _i2.Future<_i12.Address> delete(int addressId) =>
+      caller.callServerEndpoint<_i12.Address>(
         'address',
         'delete',
         {'addressId': addressId},
@@ -295,15 +434,15 @@ class EndpointUser extends _i1.EndpointRef {
   @override
   String get name => 'user';
 
-  _i2.Future<_i10.User> insert(int addressId) =>
-      caller.callServerEndpoint<_i10.User>(
+  _i2.Future<_i13.User> insert(int addressId) =>
+      caller.callServerEndpoint<_i13.User>(
         'user',
         'insert',
         {'addressId': addressId},
       );
 
-  _i2.Future<_i10.User?> findByUserId(int userId) =>
-      caller.callServerEndpoint<_i10.User?>(
+  _i2.Future<_i13.User?> findByUserId(int userId) =>
+      caller.callServerEndpoint<_i13.User?>(
         'user',
         'findByUserId',
         {'userId': userId},
@@ -346,18 +485,18 @@ class EndpointUser3 extends _i1.EndpointRef {
   @override
   String get name => 'user3';
 
-  _i2.Future<_i11.User3> insert({int? addressId}) =>
-      caller.callServerEndpoint<_i11.User3>(
+  _i2.Future<_i14.User3> insert({int? addressId}) =>
+      caller.callServerEndpoint<_i14.User3>(
         'user3',
         'insert',
         {'addressId': addressId},
       );
 
-  _i2.Future<_i11.User3?> updateUserAddress(
+  _i2.Future<_i14.User3?> updateUserAddress(
     int userId,
     int addressId,
   ) =>
-      caller.callServerEndpoint<_i11.User3?>(
+      caller.callServerEndpoint<_i14.User3?>(
         'user3',
         'updateUserAddress',
         {
@@ -366,15 +505,15 @@ class EndpointUser3 extends _i1.EndpointRef {
         },
       );
 
-  _i2.Future<_i11.User3?> findByUserIdIncludeAddress(int userId) =>
-      caller.callServerEndpoint<_i11.User3?>(
+  _i2.Future<_i14.User3?> findByUserIdIncludeAddress(int userId) =>
+      caller.callServerEndpoint<_i14.User3?>(
         'user3',
         'findByUserIdIncludeAddress',
         {'userId': userId},
       );
 
-  _i2.Future<_i11.User3?> deleteUser3ById(int userId) =>
-      caller.callServerEndpoint<_i11.User3?>(
+  _i2.Future<_i14.User3?> deleteUser3ById(int userId) =>
+      caller.callServerEndpoint<_i14.User3?>(
         'user3',
         'deleteUser3ById',
         {'userId': userId},
@@ -388,29 +527,29 @@ class EndpointUser4 extends _i1.EndpointRef {
   @override
   String get name => 'user4';
 
-  _i2.Future<_i12.User4> insert(int customIdField) =>
-      caller.callServerEndpoint<_i12.User4>(
+  _i2.Future<_i15.User4> insert(int customIdField) =>
+      caller.callServerEndpoint<_i15.User4>(
         'user4',
         'insert',
         {'customIdField': customIdField},
       );
 
-  _i2.Future<_i12.User4?> findUser4ById(int userId) =>
-      caller.callServerEndpoint<_i12.User4?>(
+  _i2.Future<_i15.User4?> findUser4ById(int userId) =>
+      caller.callServerEndpoint<_i15.User4?>(
         'user4',
         'findUser4ById',
         {'userId': userId},
       );
 
-  _i2.Future<_i12.User4?> findUser4ByIdIncludeAddress(int userId) =>
-      caller.callServerEndpoint<_i12.User4?>(
+  _i2.Future<_i15.User4?> findUser4ByIdIncludeAddress(int userId) =>
+      caller.callServerEndpoint<_i15.User4?>(
         'user4',
         'findUser4ByIdIncludeAddress',
         {'userId': userId},
       );
 
-  _i2.Future<_i12.User4?> deleteUser4ById(int userId) =>
-      caller.callServerEndpoint<_i12.User4?>(
+  _i2.Future<_i15.User4?> deleteUser4ById(int userId) =>
+      caller.callServerEndpoint<_i15.User4?>(
         'user4',
         'deleteUser4ById',
         {'userId': userId},
@@ -441,8 +580,8 @@ class EndpointGreeting extends _i1.EndpointRef {
   String get name => 'greeting';
 
   /// Returns a personalized greeting message: "Hello {name}".
-  _i2.Future<_i13.Greeting> hello(String name) =>
-      caller.callServerEndpoint<_i13.Greeting>(
+  _i2.Future<_i16.Greeting> hello(String name) =>
+      caller.callServerEndpoint<_i16.Greeting>(
         'greeting',
         'hello',
         {'name': name},
@@ -465,7 +604,7 @@ class Client extends _i1.ServerpodClientShared {
     bool? disconnectStreamsOnLostInternetConnection,
   }) : super(
           host,
-          _i14.Protocol(),
+          _i17.Protocol(),
           securityContext: securityContext,
           authenticationKeyManager: authenticationKeyManager,
           streamingConnectionTimeout: streamingConnectionTimeout,
@@ -479,6 +618,9 @@ class Client extends _i1.ServerpodClientShared {
     employee3 = EndpointEmployee3(this);
     company4 = EndpointCompany4(this);
     user2EndPoint = EndpointUser2EndPoint(this);
+    course = EndpointCourse(this);
+    enrollment = EndpointEnrollment(this);
+    student = EndpointStudent(this);
     company2 = EndpointCompany2(this);
     employee = EndpointEmployee(this);
     address = EndpointAddress(this);
@@ -497,6 +639,12 @@ class Client extends _i1.ServerpodClientShared {
   late final EndpointCompany4 company4;
 
   late final EndpointUser2EndPoint user2EndPoint;
+
+  late final EndpointCourse course;
+
+  late final EndpointEnrollment enrollment;
+
+  late final EndpointStudent student;
 
   late final EndpointCompany2 company2;
 
@@ -522,6 +670,9 @@ class Client extends _i1.ServerpodClientShared {
         'employee3': employee3,
         'company4': company4,
         'user2EndPoint': user2EndPoint,
+        'course': course,
+        'enrollment': enrollment,
+        'student': student,
         'company2': company2,
         'employee': employee,
         'address': address,

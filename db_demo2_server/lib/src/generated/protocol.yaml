@@ -17,6 +17,22 @@ company4:
 user2EndPoint:
   - find:
   - findAndIncludeAddress:
+course:
+  - insert:
+  - findAll:
+enrollment:
+  - insert:
+  - deleteEnrollmentByStudentIdAndCourseId:
+  - findAll:
+  - findEnrollmentByStudentId:
+  - findEnrollmentIncludeCourseByStudentId:
+  - findCourseByStudentId:
+  - deleteEnrollmentByStudentId:
+  - findStudentByCourseId:
+student:
+  - insert:
+  - findAll:
+  - delete:
 company2:
   - insert:
   - findAllCompany2:

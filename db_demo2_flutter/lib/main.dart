@@ -1,4 +1,5 @@
 import 'package:db_demo2_client/db_demo2_client.dart';
+import 'package:db_demo2_flutter/student_course_page.dart';
 import 'package:flutter/material.dart';
 import 'package:serverpod_flutter/serverpod_flutter.dart';
 
@@ -138,6 +139,18 @@ class MyHomePageState extends State<MyHomePage> {
                 child: const Text('一对多(一的那方持有多的那方的引用列表)'),
               ),
             ),
+
+
+            Padding(
+              padding: const EdgeInsets.only(bottom: 16.0),
+              child: ElevatedButton(
+                onPressed: () {
+                  jumpCompany3Employee3Manager(const StudentCoursePage());
+                },
+                child: const Text('多对多'),
+              ),
+            ),
+
           ],
         ),
       ),

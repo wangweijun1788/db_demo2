@@ -49,3 +49,5 @@ serverpod generate
 serverpod create-migration
 
 dart bin/main.dart --apply-migrations
+
+

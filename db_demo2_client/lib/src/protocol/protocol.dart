@@ -37,11 +37,17 @@ import 'package:db_demo2_client/src/protocol/model/one2many_v2/employee3.dart'
     as _i24;
 import 'package:db_demo2_client/src/protocol/model/curd/company.dart' as _i25;
 import 'package:db_demo2_client/src/protocol/model/v2/user2.dart' as _i26;
-import 'package:db_demo2_client/src/protocol/model/one2many/company2.dart'
+import 'package:db_demo2_client/src/protocol/model/many2many/course.dart'
     as _i27;
-import 'package:db_demo2_client/src/protocol/model/one2many/employee.dart'
+import 'package:db_demo2_client/src/protocol/model/many2many/enrollment.dart'
     as _i28;
-import 'package:db_demo2_client/src/protocol/model/v1/address.dart' as _i29;
+import 'package:db_demo2_client/src/protocol/model/many2many/student.dart'
+    as _i29;
+import 'package:db_demo2_client/src/protocol/model/one2many/company2.dart'
+    as _i30;
+import 'package:db_demo2_client/src/protocol/model/one2many/employee.dart'
+    as _i31;
+import 'package:db_demo2_client/src/protocol/model/v1/address.dart' as _i32;
 export 'greeting.dart';
 export 'model/curd/company.dart';
 export 'model/many2many/course.dart';
@@ -250,16 +256,28 @@ class Protocol extends _i1.SerializationManager {
       return (data as List).map((e) => deserialize<_i26.User2>(e)).toList()
           as T;
     }
-    if (t == List<_i27.Company2>) {
-      return (data as List).map((e) => deserialize<_i27.Company2>(e)).toList()
+    if (t == List<_i27.Course>) {
+      return (data as List).map((e) => deserialize<_i27.Course>(e)).toList()
           as T;
     }
-    if (t == List<_i28.Employee>) {
-      return (data as List).map((e) => deserialize<_i28.Employee>(e)).toList()
+    if (t == List<_i28.Enrollment>) {
+      return (data as List).map((e) => deserialize<_i28.Enrollment>(e)).toList()
           as T;
     }
-    if (t == List<_i29.Address>) {
-      return (data as List).map((e) => deserialize<_i29.Address>(e)).toList()
+    if (t == List<_i29.Student>) {
+      return (data as List).map((e) => deserialize<_i29.Student>(e)).toList()
+          as T;
+    }
+    if (t == List<_i30.Company2>) {
+      return (data as List).map((e) => deserialize<_i30.Company2>(e)).toList()
+          as T;
+    }
+    if (t == List<_i31.Employee>) {
+      return (data as List).map((e) => deserialize<_i31.Employee>(e)).toList()
+          as T;
+    }
+    if (t == List<_i32.Address>) {
+      return (data as List).map((e) => deserialize<_i32.Address>(e)).toList()
           as T;
     }
     return super.deserialize<T>(data, t);

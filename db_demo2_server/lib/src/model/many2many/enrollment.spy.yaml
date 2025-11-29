@@ -6,4 +6,6 @@ fields:
 indexes:
   enrollment_index_idx:
     fields: studentId, courseId
+    # 联合索引:(studentId, courseId),
+    #unique: true表示每位学生只能选修同一门课程一次。如果省略此索引，则允许学生多次选修同一门课程。
     unique: true
