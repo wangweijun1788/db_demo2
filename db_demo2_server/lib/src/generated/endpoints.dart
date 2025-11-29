@@ -20,7 +20,8 @@ import '../endpoints/v1/address_endpoint.dart' as _i8;
 import '../endpoints/v1/user_endpoint.dart' as _i9;
 import '../endpoints/v2/user2_endpoint.dart' as _i10;
 import '../endpoints/v3/user3_endpoint.dart' as _i11;
-import '../greeting_endpoint.dart' as _i12;
+import '../endpoints/v4/user4_endpoint.dart' as _i12;
+import '../greeting_endpoint.dart' as _i13;
 
 class Endpoints extends _i1.EndpointDispatch {
   @override
@@ -86,7 +87,13 @@ class Endpoints extends _i1.EndpointDispatch {
           'user3',
           null,
         ),
-      'greeting': _i12.GreetingEndpoint()
+      'user4': _i12.User4Endpoint()
+        ..initialize(
+          server,
+          'user4',
+          null,
+        ),
+      'greeting': _i13.GreetingEndpoint()
         ..initialize(
           server,
           'greeting',
@@ -682,6 +689,48 @@ class Endpoints extends _i1.EndpointDispatch {
         ),
       },
     );
+    connectors['user4'] = _i1.EndpointConnector(
+      name: 'user4',
+      endpoint: endpoints['user4']!,
+      methodConnectors: {
+        'insert': _i1.MethodConnector(
+          name: 'insert',
+          params: {
+            'customIdField': _i1.ParameterDescription(
+              name: 'customIdField',
+              type: _i1.getType<int>(),
+              nullable: false,
+            )
+          },
+          call: (
+            _i1.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['user4'] as _i12.User4Endpoint).insert(
+            session,
+            params['customIdField'],
+          ),
+        ),
+        'findUser4ById': _i1.MethodConnector(
+          name: 'findUser4ById',
+          params: {
+            'userId': _i1.ParameterDescription(
+              name: 'userId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            )
+          },
+          call: (
+            _i1.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['user4'] as _i12.User4Endpoint).findUser4ById(
+            session,
+            params['userId'],
+          ),
+        ),
+      },
+    );
     connectors['greeting'] = _i1.EndpointConnector(
       name: 'greeting',
       endpoint: endpoints['greeting']!,
@@ -699,7 +748,7 @@ class Endpoints extends _i1.EndpointDispatch {
             _i1.Session session,
             Map<String, dynamic> params,
           ) async =>
-              (endpoints['greeting'] as _i12.GreetingEndpoint).hello(
+              (endpoints['greeting'] as _i13.GreetingEndpoint).hello(
             session,
             params['name'],
           ),

@@ -1,0 +1,11 @@
+# user.yaml
+class: User4
+table: user4
+fields:
+  # 如果地址不是必须的, 直接 int?
+  customIdField: int
+  address: Address?, relation(field=customIdField)
+indexes:
+  user_address_unique_idx:
+    fields: customIdField
+    unique: true

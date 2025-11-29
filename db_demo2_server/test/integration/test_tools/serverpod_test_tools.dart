@@ -27,7 +27,8 @@ import 'package:db_demo2_server/src/generated/model/one2many/employee.dart'
 import 'package:db_demo2_server/src/generated/model/v1/address.dart' as _i10;
 import 'package:db_demo2_server/src/generated/model/v1/user.dart' as _i11;
 import 'package:db_demo2_server/src/generated/model/v3/user3.dart' as _i12;
-import 'package:db_demo2_server/src/generated/greeting.dart' as _i13;
+import 'package:db_demo2_server/src/generated/model/v4/user4.dart' as _i13;
+import 'package:db_demo2_server/src/generated/greeting.dart' as _i14;
 import 'package:db_demo2_server/src/generated/protocol.dart';
 import 'package:db_demo2_server/src/generated/endpoints.dart';
 export 'package:serverpod_test/serverpod_test_public_exports.dart';
@@ -134,6 +135,8 @@ class TestEndpoints {
 
   late final _User3Endpoint user3;
 
+  late final _User4Endpoint user4;
+
   late final _GreetingEndpoint greeting;
 }
 
@@ -181,6 +184,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     user3 = _User3Endpoint(
+      endpoints,
+      serializationManager,
+    );
+    user4 = _User4Endpoint(
       endpoints,
       serializationManager,
     );
@@ -1227,6 +1234,75 @@ class _User3Endpoint {
   }
 }
 
+class _User4Endpoint {
+  _User4Endpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _i2.EndpointDispatch _endpointDispatch;
+
+  final _i2.SerializationManager _serializationManager;
+
+  _i3.Future<_i13.User4> insert(
+    _i1.TestSessionBuilder sessionBuilder,
+    int customIdField,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+        endpoint: 'user4',
+        method: 'insert',
+      );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'user4',
+          methodName: 'insert',
+          parameters: _i1.testObjectToJson({'customIdField': customIdField}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue = await (_localCallContext.method.call(
+          _localUniqueSession,
+          _localCallContext.arguments,
+        ) as _i3.Future<_i13.User4>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<_i13.User4?> findUser4ById(
+    _i1.TestSessionBuilder sessionBuilder,
+    int userId,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+        endpoint: 'user4',
+        method: 'findUser4ById',
+      );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'user4',
+          methodName: 'findUser4ById',
+          parameters: _i1.testObjectToJson({'userId': userId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue = await (_localCallContext.method.call(
+          _localUniqueSession,
+          _localCallContext.arguments,
+        ) as _i3.Future<_i13.User4?>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
 class _GreetingEndpoint {
   _GreetingEndpoint(
     this._endpointDispatch,
@@ -1237,7 +1313,7 @@ class _GreetingEndpoint {
 
   final _i2.SerializationManager _serializationManager;
 
-  _i3.Future<_i13.Greeting> hello(
+  _i3.Future<_i14.Greeting> hello(
     _i1.TestSessionBuilder sessionBuilder,
     String name,
   ) async {
@@ -1258,7 +1334,7 @@ class _GreetingEndpoint {
         var _localReturnValue = await (_localCallContext.method.call(
           _localUniqueSession,
           _localCallContext.arguments,
-        ) as _i3.Future<_i13.Greeting>);
+        ) as _i3.Future<_i14.Greeting>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

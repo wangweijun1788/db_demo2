@@ -28,17 +28,18 @@ import 'model/v1/company.dart' as _i16;
 import 'model/v1/user.dart' as _i17;
 import 'model/v2/user2.dart' as _i18;
 import 'model/v3/user3.dart' as _i19;
+import 'model/v4/user4.dart' as _i20;
 import 'package:db_demo2_client/src/protocol/model/one2many_v2/company3.dart'
-    as _i20;
-import 'package:db_demo2_client/src/protocol/model/one2many_v2/employee3.dart'
     as _i21;
-import 'package:db_demo2_client/src/protocol/model/curd/company.dart' as _i22;
-import 'package:db_demo2_client/src/protocol/model/v2/user2.dart' as _i23;
+import 'package:db_demo2_client/src/protocol/model/one2many_v2/employee3.dart'
+    as _i22;
+import 'package:db_demo2_client/src/protocol/model/curd/company.dart' as _i23;
+import 'package:db_demo2_client/src/protocol/model/v2/user2.dart' as _i24;
 import 'package:db_demo2_client/src/protocol/model/one2many/company2.dart'
-    as _i24;
-import 'package:db_demo2_client/src/protocol/model/one2many/employee.dart'
     as _i25;
-import 'package:db_demo2_client/src/protocol/model/v1/address.dart' as _i26;
+import 'package:db_demo2_client/src/protocol/model/one2many/employee.dart'
+    as _i26;
+import 'package:db_demo2_client/src/protocol/model/v1/address.dart' as _i27;
 export 'greeting.dart';
 export 'model/curd/company.dart';
 export 'model/many2many/course.dart';
@@ -57,6 +58,7 @@ export 'model/v1/company.dart';
 export 'model/v1/user.dart';
 export 'model/v2/user2.dart';
 export 'model/v3/user3.dart';
+export 'model/v4/user4.dart';
 export 'client.dart';
 
 class Protocol extends _i1.SerializationManager {
@@ -126,6 +128,9 @@ class Protocol extends _i1.SerializationManager {
     if (t == _i19.User3) {
       return _i19.User3.fromJson(data) as T;
     }
+    if (t == _i20.User4) {
+      return _i20.User4.fromJson(data) as T;
+    }
     if (t == _i1.getType<_i2.Greeting?>()) {
       return (data != null ? _i2.Greeting.fromJson(data) : null) as T;
     }
@@ -180,6 +185,9 @@ class Protocol extends _i1.SerializationManager {
     if (t == _i1.getType<_i19.User3?>()) {
       return (data != null ? _i19.User3.fromJson(data) : null) as T;
     }
+    if (t == _i1.getType<_i20.User4?>()) {
+      return (data != null ? _i20.User4.fromJson(data) : null) as T;
+    }
     if (t == _i1.getType<List<_i5.Enrollment>?>()) {
       return (data != null
           ? (data as List).map((e) => deserialize<_i5.Enrollment>(e)).toList()
@@ -210,32 +218,32 @@ class Protocol extends _i1.SerializationManager {
           ? (data as List).map((e) => deserialize<_i13.Cat>(e)).toList()
           : null) as T;
     }
-    if (t == List<_i20.Company3>) {
-      return (data as List).map((e) => deserialize<_i20.Company3>(e)).toList()
+    if (t == List<_i21.Company3>) {
+      return (data as List).map((e) => deserialize<_i21.Company3>(e)).toList()
           as T;
     }
-    if (t == List<_i21.Employee3>) {
-      return (data as List).map((e) => deserialize<_i21.Employee3>(e)).toList()
+    if (t == List<_i22.Employee3>) {
+      return (data as List).map((e) => deserialize<_i22.Employee3>(e)).toList()
           as T;
     }
-    if (t == List<_i22.Company4>) {
-      return (data as List).map((e) => deserialize<_i22.Company4>(e)).toList()
+    if (t == List<_i23.Company4>) {
+      return (data as List).map((e) => deserialize<_i23.Company4>(e)).toList()
           as T;
     }
-    if (t == List<_i23.User2>) {
-      return (data as List).map((e) => deserialize<_i23.User2>(e)).toList()
+    if (t == List<_i24.User2>) {
+      return (data as List).map((e) => deserialize<_i24.User2>(e)).toList()
           as T;
     }
-    if (t == List<_i24.Company2>) {
-      return (data as List).map((e) => deserialize<_i24.Company2>(e)).toList()
+    if (t == List<_i25.Company2>) {
+      return (data as List).map((e) => deserialize<_i25.Company2>(e)).toList()
           as T;
     }
-    if (t == List<_i25.Employee>) {
-      return (data as List).map((e) => deserialize<_i25.Employee>(e)).toList()
+    if (t == List<_i26.Employee>) {
+      return (data as List).map((e) => deserialize<_i26.Employee>(e)).toList()
           as T;
     }
-    if (t == List<_i26.Address>) {
-      return (data as List).map((e) => deserialize<_i26.Address>(e)).toList()
+    if (t == List<_i27.Address>) {
+      return (data as List).map((e) => deserialize<_i27.Address>(e)).toList()
           as T;
     }
     return super.deserialize<T>(data, t);
@@ -299,6 +307,9 @@ class Protocol extends _i1.SerializationManager {
     if (data is _i19.User3) {
       return 'User3';
     }
+    if (data is _i20.User4) {
+      return 'User4';
+    }
     return null;
   }
 
@@ -361,6 +372,9 @@ class Protocol extends _i1.SerializationManager {
     }
     if (dataClassName == 'User3') {
       return deserialize<_i19.User3>(data['data']);
+    }
+    if (dataClassName == 'User4') {
+      return deserialize<_i20.User4>(data['data']);
     }
     return super.deserializeByClassName(data);
   }

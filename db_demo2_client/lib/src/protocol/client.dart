@@ -24,8 +24,9 @@ import 'package:db_demo2_client/src/protocol/model/one2many/employee.dart'
 import 'package:db_demo2_client/src/protocol/model/v1/address.dart' as _i9;
 import 'package:db_demo2_client/src/protocol/model/v1/user.dart' as _i10;
 import 'package:db_demo2_client/src/protocol/model/v3/user3.dart' as _i11;
-import 'package:db_demo2_client/src/protocol/greeting.dart' as _i12;
-import 'protocol.dart' as _i13;
+import 'package:db_demo2_client/src/protocol/model/v4/user4.dart' as _i12;
+import 'package:db_demo2_client/src/protocol/greeting.dart' as _i13;
+import 'protocol.dart' as _i14;
 
 /// {@category Endpoint}
 class EndpointCompany3 extends _i1.EndpointRef {
@@ -366,6 +367,28 @@ class EndpointUser3 extends _i1.EndpointRef {
       );
 }
 
+/// {@category Endpoint}
+class EndpointUser4 extends _i1.EndpointRef {
+  EndpointUser4(_i1.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'user4';
+
+  _i2.Future<_i12.User4> insert(int customIdField) =>
+      caller.callServerEndpoint<_i12.User4>(
+        'user4',
+        'insert',
+        {'customIdField': customIdField},
+      );
+
+  _i2.Future<_i12.User4?> findUser4ById(int userId) =>
+      caller.callServerEndpoint<_i12.User4?>(
+        'user4',
+        'findUser4ById',
+        {'userId': userId},
+      );
+}
+
 /// This is an example endpoint that returns a greeting message through
 /// its [hello] method.
 /// {@category Endpoint}
@@ -376,8 +399,8 @@ class EndpointGreeting extends _i1.EndpointRef {
   String get name => 'greeting';
 
   /// Returns a personalized greeting message: "Hello {name}".
-  _i2.Future<_i12.Greeting> hello(String name) =>
-      caller.callServerEndpoint<_i12.Greeting>(
+  _i2.Future<_i13.Greeting> hello(String name) =>
+      caller.callServerEndpoint<_i13.Greeting>(
         'greeting',
         'hello',
         {'name': name},
@@ -400,7 +423,7 @@ class Client extends _i1.ServerpodClientShared {
     bool? disconnectStreamsOnLostInternetConnection,
   }) : super(
           host,
-          _i13.Protocol(),
+          _i14.Protocol(),
           securityContext: securityContext,
           authenticationKeyManager: authenticationKeyManager,
           streamingConnectionTimeout: streamingConnectionTimeout,
@@ -420,6 +443,7 @@ class Client extends _i1.ServerpodClientShared {
     user = EndpointUser(this);
     user2 = EndpointUser2(this);
     user3 = EndpointUser3(this);
+    user4 = EndpointUser4(this);
     greeting = EndpointGreeting(this);
   }
 
@@ -443,6 +467,8 @@ class Client extends _i1.ServerpodClientShared {
 
   late final EndpointUser3 user3;
 
+  late final EndpointUser4 user4;
+
   late final EndpointGreeting greeting;
 
   @override
@@ -457,6 +483,7 @@ class Client extends _i1.ServerpodClientShared {
         'user': user,
         'user2': user2,
         'user3': user3,
+        'user4': user4,
         'greeting': greeting,
       };
 

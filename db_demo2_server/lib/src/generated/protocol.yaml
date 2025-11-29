@@ -40,5 +40,8 @@ user3:
   - insert:
   - updateUserAddress:
   - findByUserIdIncludeAddress:
+user4:
+  - insert:
+  - findUser4ById:
 greeting:
   - hello:
