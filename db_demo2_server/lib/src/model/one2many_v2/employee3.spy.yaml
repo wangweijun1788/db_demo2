@@ -2,4 +2,5 @@ class: Employee3
 table: employee3
 fields:
   name: String
+  # 因为外键字段上没有唯一索引约束。这意味着多个员工可以引用同一家公司。
   company: Company3?, relation

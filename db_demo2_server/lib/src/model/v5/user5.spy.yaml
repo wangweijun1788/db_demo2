@@ -1,0 +1,9 @@
+class: User5
+table: user5
+fields:
+  addressId: int
+  address: Address5?, relation(name=user_address, field=addressId)
+indexes:
+  user5_address5_unique_idx:
+    fields: addressId
+    unique: true

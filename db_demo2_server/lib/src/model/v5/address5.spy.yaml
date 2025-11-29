@@ -1,0 +1,5 @@
+class: Address5
+table: address5
+fields:
+  street: String
+  user: User5?, relation(name=user_address)

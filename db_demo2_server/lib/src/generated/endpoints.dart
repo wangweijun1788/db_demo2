@@ -21,7 +21,8 @@ import '../endpoints/v1/user_endpoint.dart' as _i9;
 import '../endpoints/v2/user2_endpoint.dart' as _i10;
 import '../endpoints/v3/user3_endpoint.dart' as _i11;
 import '../endpoints/v4/user4_endpoint.dart' as _i12;
-import '../greeting_endpoint.dart' as _i13;
+import '../endpoints/v5/user5_address5_endpoint.dart' as _i13;
+import '../greeting_endpoint.dart' as _i14;
 
 class Endpoints extends _i1.EndpointDispatch {
   @override
@@ -93,7 +94,13 @@ class Endpoints extends _i1.EndpointDispatch {
           'user4',
           null,
         ),
-      'greeting': _i13.GreetingEndpoint()
+      'user5Address5': _i13.User5Address5Endpoint()
+        ..initialize(
+          server,
+          'user5Address5',
+          null,
+        ),
+      'greeting': _i14.GreetingEndpoint()
         ..initialize(
           server,
           'greeting',
@@ -804,6 +811,30 @@ class Endpoints extends _i1.EndpointDispatch {
         ),
       },
     );
+    connectors['user5Address5'] = _i1.EndpointConnector(
+      name: 'user5Address5',
+      endpoint: endpoints['user5Address5']!,
+      methodConnectors: {
+        'insert': _i1.MethodConnector(
+          name: 'insert',
+          params: {
+            'addressId': _i1.ParameterDescription(
+              name: 'addressId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            )
+          },
+          call: (
+            _i1.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['user5Address5'] as _i13.User5Address5Endpoint).insert(
+            session,
+            params['addressId'],
+          ),
+        )
+      },
+    );
     connectors['greeting'] = _i1.EndpointConnector(
       name: 'greeting',
       endpoint: endpoints['greeting']!,
@@ -821,7 +852,7 @@ class Endpoints extends _i1.EndpointDispatch {
             _i1.Session session,
             Map<String, dynamic> params,
           ) async =>
-              (endpoints['greeting'] as _i13.GreetingEndpoint).hello(
+              (endpoints['greeting'] as _i14.GreetingEndpoint).hello(
             session,
             params['name'],
           ),

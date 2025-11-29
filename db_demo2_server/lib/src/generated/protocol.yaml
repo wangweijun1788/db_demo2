@@ -47,5 +47,7 @@ user4:
   - findUser4ById:
   - findUser4ByIdIncludeAddress:
   - deleteUser4ById:
+user5Address5:
+  - insert:
 greeting:
   - hello:

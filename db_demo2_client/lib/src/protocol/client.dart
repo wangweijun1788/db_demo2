@@ -417,6 +417,20 @@ class EndpointUser4 extends _i1.EndpointRef {
       );
 }
 
+/// {@category Endpoint}
+class EndpointUser5Address5 extends _i1.EndpointRef {
+  EndpointUser5Address5(_i1.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'user5Address5';
+
+  _i2.Future<void> insert(int addressId) => caller.callServerEndpoint<void>(
+        'user5Address5',
+        'insert',
+        {'addressId': addressId},
+      );
+}
+
 /// This is an example endpoint that returns a greeting message through
 /// its [hello] method.
 /// {@category Endpoint}
@@ -472,6 +486,7 @@ class Client extends _i1.ServerpodClientShared {
     user2 = EndpointUser2(this);
     user3 = EndpointUser3(this);
     user4 = EndpointUser4(this);
+    user5Address5 = EndpointUser5Address5(this);
     greeting = EndpointGreeting(this);
   }
 
@@ -497,6 +512,8 @@ class Client extends _i1.ServerpodClientShared {
 
   late final EndpointUser4 user4;
 
+  late final EndpointUser5Address5 user5Address5;
+
   late final EndpointGreeting greeting;
 
   @override
@@ -512,6 +529,7 @@ class Client extends _i1.ServerpodClientShared {
         'user2': user2,
         'user3': user3,
         'user4': user4,
+        'user5Address5': user5Address5,
         'greeting': greeting,
       };
 

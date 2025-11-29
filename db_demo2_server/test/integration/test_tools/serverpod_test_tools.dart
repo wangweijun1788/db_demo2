@@ -137,6 +137,8 @@ class TestEndpoints {
 
   late final _User4Endpoint user4;
 
+  late final _User5Address5Endpoint user5Address5;
+
   late final _GreetingEndpoint greeting;
 }
 
@@ -188,6 +190,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     user4 = _User4Endpoint(
+      endpoints,
+      serializationManager,
+    );
+    user5Address5 = _User5Address5Endpoint(
       endpoints,
       serializationManager,
     );
@@ -1411,6 +1417,46 @@ class _User4Endpoint {
           _localUniqueSession,
           _localCallContext.arguments,
         ) as _i3.Future<_i13.User4?>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _User5Address5Endpoint {
+  _User5Address5Endpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _i2.EndpointDispatch _endpointDispatch;
+
+  final _i2.SerializationManager _serializationManager;
+
+  _i3.Future<void> insert(
+    _i1.TestSessionBuilder sessionBuilder,
+    int addressId,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+        endpoint: 'user5Address5',
+        method: 'insert',
+      );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'user5Address5',
+          methodName: 'insert',
+          parameters: _i1.testObjectToJson({'addressId': addressId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue = await (_localCallContext.method.call(
+          _localUniqueSession,
+          _localCallContext.arguments,
+        ) as _i3.Future<void>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
