@@ -11,4 +11,9 @@ class AddressEndpoint extends Endpoint {
   Future<List<Address>> find(Session session) async {
     return await Address.db.find(session);
   }
+
+  Future<Address> delete(Session session, int addressId) async {
+    Address? row = await Address.db.findById(session, addressId);
+    return await Address.db.deleteRow(session, row!);
+  }
 }

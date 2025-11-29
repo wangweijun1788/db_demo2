@@ -29,6 +29,7 @@ employee:
 address:
   - insert:
   - find:
+  - delete:
 user:
   - insert:
   - findByUserId:
@@ -40,8 +41,11 @@ user3:
   - insert:
   - updateUserAddress:
   - findByUserIdIncludeAddress:
+  - deleteUser3ById:
 user4:
   - insert:
   - findUser4ById:
+  - findUser4ByIdIncludeAddress:
+  - deleteUser4ById:
 greeting:
   - hello:

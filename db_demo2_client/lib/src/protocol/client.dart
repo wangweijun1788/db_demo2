@@ -279,6 +279,13 @@ class EndpointAddress extends _i1.EndpointRef {
         'find',
         {},
       );
+
+  _i2.Future<_i9.Address> delete(int addressId) =>
+      caller.callServerEndpoint<_i9.Address>(
+        'address',
+        'delete',
+        {'addressId': addressId},
+      );
 }
 
 /// {@category Endpoint}
@@ -365,6 +372,13 @@ class EndpointUser3 extends _i1.EndpointRef {
         'findByUserIdIncludeAddress',
         {'userId': userId},
       );
+
+  _i2.Future<_i11.User3?> deleteUser3ById(int userId) =>
+      caller.callServerEndpoint<_i11.User3?>(
+        'user3',
+        'deleteUser3ById',
+        {'userId': userId},
+      );
 }
 
 /// {@category Endpoint}
@@ -385,6 +399,20 @@ class EndpointUser4 extends _i1.EndpointRef {
       caller.callServerEndpoint<_i12.User4?>(
         'user4',
         'findUser4ById',
+        {'userId': userId},
+      );
+
+  _i2.Future<_i12.User4?> findUser4ByIdIncludeAddress(int userId) =>
+      caller.callServerEndpoint<_i12.User4?>(
+        'user4',
+        'findUser4ByIdIncludeAddress',
+        {'userId': userId},
+      );
+
+  _i2.Future<_i12.User4?> deleteUser4ById(int userId) =>
+      caller.callServerEndpoint<_i12.User4?>(
+        'user4',
+        'deleteUser4ById',
         {'userId': userId},
       );
 }

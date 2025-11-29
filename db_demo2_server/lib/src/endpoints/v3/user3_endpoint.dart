@@ -28,4 +28,11 @@ class User3Endpoint extends Endpoint {
     print('server find User3: $user3');
     return user3;
   }
+
+  Future<User3?> deleteUser3ById(Session session, int userId) async {
+    var user3 = await User3.db.findById(session, userId);
+    await User3.db.deleteRow(session, user3!);
+  }
+
+
 }

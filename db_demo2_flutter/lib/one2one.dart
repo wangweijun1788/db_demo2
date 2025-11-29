@@ -12,13 +12,17 @@ class One2oneWidget extends StatefulWidget {
 class _One2oneWidgetState extends State<One2oneWidget> {
   final _textEditingController = TextEditingController();
   final _textEditingController2 = TextEditingController();
+  final _textEditingforeikey = TextEditingController();
   String? _resultMessage;
   String? _resultMessage2;
+  String? _resultMessage4;
   Address? address;
   Address? address2;
   User2? user2;
   User3? user3;
   String? userInfo;
+
+  User4? currentUser4;
 
   Future<void> insertAddress() async {
     var address = await client.address.insert(_textEditingController.text);
@@ -68,6 +72,38 @@ class _One2oneWidgetState extends State<One2oneWidget> {
     print("xxxx = $xxxx");
   }
 
+  Future<void> insertAddress4() async {
+    var address = await client.address.insert(_textEditingforeikey.text);
+    print("address = ${address}");
+    this.address = address;
+    insertUser4();
+  }
+
+  Future<void> insertUser4() async {
+    User4 u = await client.user4.insert(address!.id!);
+    print("u = $u");
+    findUser4(u);
+  }
+
+  Future<void> findUser4(User4 u ) async {
+    final uuuu = await client.user4.findUser4ByIdIncludeAddress(u.id!);
+    currentUser4 = uuuu;
+    print("findUser4 currentUser4 = $currentUser4");
+    setState(() {
+      _resultMessage4 = uuuu.toString();
+    });
+  }
+
+  Future<void> deleteCurrentAddress() async {
+    var address = await client.address.delete(this.address!.id!);
+    print("delete current address = ${address}");
+  }
+  Future<void> deleteCurrentUser4() async {
+    var uu = await client.user4.deleteUser4ById(currentUser4!.id!);
+    print("deleteCurrentUser4 uu = ${uu}");
+  }
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -80,6 +116,8 @@ class _One2oneWidgetState extends State<One2oneWidget> {
           buildUserMustAddress(),
           Text('user用户, address可选, 可以更新user用户'),
           buildUserOptionAddress(),
+          Text('user用户, address必选(自定义外键名字), 所以肯定是先有address, 后有user'),
+          buildUserMustAddressForginkey(),
         ],
       ),
     );
@@ -177,5 +215,48 @@ class _One2oneWidgetState extends State<One2oneWidget> {
             ),
           ],
         );
+  }
+
+  Column buildUserMustAddressForginkey() {
+    return Column(
+      children: [
+        // 插入一个address, 然后插入一个user
+        Padding(
+          padding: const EdgeInsets.only(bottom: 16.0),
+          child: TextField(
+            controller: _textEditingforeikey,
+            decoration: const InputDecoration(hintText: '请输入地址名'),
+          ),
+        ),
+        Row(
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(bottom: 16.0),
+              child: ElevatedButton(
+                onPressed: insertAddress4,
+                child: const Text('新增address, 并新增user(需要addressId)'),
+              ),
+            ),
+            Text(
+              _resultMessage4 ?? "",
+              style: TextStyle(color: Colors.red),
+            ),
+          ],
+        ),
+
+        Row(
+          children: [
+            ElevatedButton(
+              onPressed: deleteCurrentAddress,
+              child: const Text('删除当前地址'),
+            ),
+            ElevatedButton(
+              onPressed: deleteCurrentUser4,
+              child: const Text('删除当前用户4'),
+            )
+          ],
+        ),
+      ],
+    );
   }
 }

@@ -517,6 +517,24 @@ class Endpoints extends _i1.EndpointDispatch {
           ) async =>
               (endpoints['address'] as _i8.AddressEndpoint).find(session),
         ),
+        'delete': _i1.MethodConnector(
+          name: 'delete',
+          params: {
+            'addressId': _i1.ParameterDescription(
+              name: 'addressId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            )
+          },
+          call: (
+            _i1.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['address'] as _i8.AddressEndpoint).delete(
+            session,
+            params['addressId'],
+          ),
+        ),
       },
     );
     connectors['user'] = _i1.EndpointConnector(
@@ -687,6 +705,24 @@ class Endpoints extends _i1.EndpointDispatch {
             params['userId'],
           ),
         ),
+        'deleteUser3ById': _i1.MethodConnector(
+          name: 'deleteUser3ById',
+          params: {
+            'userId': _i1.ParameterDescription(
+              name: 'userId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            )
+          },
+          call: (
+            _i1.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['user3'] as _i11.User3Endpoint).deleteUser3ById(
+            session,
+            params['userId'],
+          ),
+        ),
       },
     );
     connectors['user4'] = _i1.EndpointConnector(
@@ -725,6 +761,43 @@ class Endpoints extends _i1.EndpointDispatch {
             Map<String, dynamic> params,
           ) async =>
               (endpoints['user4'] as _i12.User4Endpoint).findUser4ById(
+            session,
+            params['userId'],
+          ),
+        ),
+        'findUser4ByIdIncludeAddress': _i1.MethodConnector(
+          name: 'findUser4ByIdIncludeAddress',
+          params: {
+            'userId': _i1.ParameterDescription(
+              name: 'userId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            )
+          },
+          call: (
+            _i1.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['user4'] as _i12.User4Endpoint)
+                  .findUser4ByIdIncludeAddress(
+            session,
+            params['userId'],
+          ),
+        ),
+        'deleteUser4ById': _i1.MethodConnector(
+          name: 'deleteUser4ById',
+          params: {
+            'userId': _i1.ParameterDescription(
+              name: 'userId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            )
+          },
+          call: (
+            _i1.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['user4'] as _i12.User4Endpoint).deleteUser4ById(
             session,
             params['userId'],
           ),
