@@ -5,6 +5,8 @@ import '../../generated/model/many2many/enrollment.dart';
 import '../../generated/model/many2many/student.dart';
 
 class EnrollmentEndpoint extends Endpoint {
+
+  ///
   Future<Enrollment> insert(Session session, int studentId, int courseId) async {
     final enrollment = Enrollment(studentId: studentId, courseId: courseId);
     final result = await Enrollment.db.insertRow(session, enrollment);

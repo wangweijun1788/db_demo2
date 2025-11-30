@@ -16,7 +16,7 @@ class _StudentCoursePageState extends State<StudentCoursePage> {
   List<Course> courses = [];
   List<Student> students = [];
   List<Student> currentCourseStudents = [];
-  List<Student> currentStudentCourses = [];
+  List<Course> currentStudentCourses = [];
 
   Course? currentCourse;
   Student? currentStudent;
@@ -124,6 +124,8 @@ class _StudentCoursePageState extends State<StudentCoursePage> {
             onPressed: addStudentToCourse,
             child: const Text('把当前学生添加到当前课程'),
           ),
+          Text('当前课程: ${currentCourse?.toString()}'),
+          Text('当前课程的所有学生'),
           Expanded(
             child: ListView.builder(
               itemCount: currentCourseStudents.length,
@@ -132,7 +134,8 @@ class _StudentCoursePageState extends State<StudentCoursePage> {
                 return ListTile(
                   title: Text(student.toString()),
                   onTap: () {
-                    deleteEnrollmentByStudentIdAndCourseId(student.id!, currentCourse!.id!);
+                    deleteEnrollmentByStudentIdAndCourseId(
+                        student.id!, currentCourse!.id!);
                   },
                 );
               },
@@ -147,7 +150,12 @@ class _StudentCoursePageState extends State<StudentCoursePage> {
     return Expanded(
       child: Column(
         children: [
-          Text('当前学生的所有课程'),
+
+          ElevatedButton(
+            onPressed: addCourseToStudent,
+            child: const Text('把当前课程添加到当前学生里面'),
+          ),
+          Text('当前学生=${currentStudent?.toString()}, 的所有课程'),
           Expanded(
             child: ListView.builder(
               itemCount: currentStudentCourses.length,
@@ -172,20 +180,35 @@ class _StudentCoursePageState extends State<StudentCoursePage> {
     findStudentByCourseId();
   }
 
+  Future<void> addCourseToStudent() async {
+    await client.enrollment.insert(currentStudent!.id!, currentCourse!.id!);
+    findCourseByStudentId();
+  }
 
   Future<void> findStudentByCourseId() async {
-    var list = await client.enrollment.findStudentByCourseId(currentCourse!.id!);
+    var list =
+        await client.enrollment.findStudentByCourseId(currentCourse!.id!);
     setState(() {
       currentCourseStudents.clear();
       currentCourseStudents.addAll(list);
     });
   }
 
-  Future<void> deleteEnrollmentByStudentIdAndCourseId(int studentId, int courseId) async {
-    await client.enrollment.deleteEnrollmentByStudentIdAndCourseId(studentId,courseId);
-    findStudentByCourseId();
+  Future<void> findCourseByStudentId() async {
+    var list =
+    await client.enrollment.findCourseByStudentId(currentStudent!.id!);
+    setState(() {
+      currentStudentCourses.clear();
+      currentStudentCourses.addAll(list);
+    });
   }
 
+  Future<void> deleteEnrollmentByStudentIdAndCourseId(
+      int studentId, int courseId) async {
+    await client.enrollment
+        .deleteEnrollmentByStudentIdAndCourseId(studentId, courseId);
+    findStudentByCourseId();
+  }
 
   Future<void> insertCourse() async {
     await client.course.insert(_textEditingController.text);

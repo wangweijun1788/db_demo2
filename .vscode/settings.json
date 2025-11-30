@@ -1,0 +1,15 @@
+{
+    "sqltools.connections": [
+        {
+            "ssh": "Disabled",
+            "previewLimit": 50,
+            "server": "localhost",
+            "port": 8090,
+            "driver": "PostgreSQL",
+            "name": "db_demo2",
+            "database": "db_demo2",
+            "username": "postgres",
+            "password": "KzX2HVAtox6kBltO53S3oX2qdeM2TX2E"
+        }
+    ]
+}
