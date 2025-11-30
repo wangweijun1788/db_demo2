@@ -47,7 +47,9 @@ import 'package:db_demo2_client/src/protocol/model/one2many/company2.dart'
     as _i30;
 import 'package:db_demo2_client/src/protocol/model/one2many/employee.dart'
     as _i31;
-import 'package:db_demo2_client/src/protocol/model/v1/address.dart' as _i32;
+import 'package:db_demo2_client/src/protocol/model/self_relation/one2one/post.dart'
+    as _i32;
+import 'package:db_demo2_client/src/protocol/model/v1/address.dart' as _i33;
 export 'greeting.dart';
 export 'model/curd/company.dart';
 export 'model/many2many/course.dart';
@@ -276,8 +278,11 @@ class Protocol extends _i1.SerializationManager {
       return (data as List).map((e) => deserialize<_i31.Employee>(e)).toList()
           as T;
     }
-    if (t == List<_i32.Address>) {
-      return (data as List).map((e) => deserialize<_i32.Address>(e)).toList()
+    if (t == List<_i32.Post>) {
+      return (data as List).map((e) => deserialize<_i32.Post>(e)).toList() as T;
+    }
+    if (t == List<_i33.Address>) {
+      return (data as List).map((e) => deserialize<_i33.Address>(e)).toList()
           as T;
     }
     return super.deserialize<T>(data, t);

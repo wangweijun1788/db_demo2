@@ -19,13 +19,16 @@ import '../endpoints/many2many/enrollment_endpoint.dart' as _i7;
 import '../endpoints/many2many/student_endpoint.dart' as _i8;
 import '../endpoints/one2many/company2_endpoint.dart' as _i9;
 import '../endpoints/one2many/employee_endpoint.dart' as _i10;
-import '../endpoints/v1/address_endpoint.dart' as _i11;
-import '../endpoints/v1/user_endpoint.dart' as _i12;
-import '../endpoints/v2/user2_endpoint.dart' as _i13;
-import '../endpoints/v3/user3_endpoint.dart' as _i14;
-import '../endpoints/v4/user4_endpoint.dart' as _i15;
-import '../endpoints/v5/user5_address5_endpoint.dart' as _i16;
-import '../greeting_endpoint.dart' as _i17;
+import '../endpoints/self_relation/one2one/post_endpoint.dart' as _i11;
+import '../endpoints/v1/address_endpoint.dart' as _i12;
+import '../endpoints/v1/user_endpoint.dart' as _i13;
+import '../endpoints/v2/user2_endpoint.dart' as _i14;
+import '../endpoints/v3/user3_endpoint.dart' as _i15;
+import '../endpoints/v4/user4_endpoint.dart' as _i16;
+import '../endpoints/v5/user5_address5_endpoint.dart' as _i17;
+import '../greeting_endpoint.dart' as _i18;
+import 'package:db_demo2_server/src/generated/model/self_relation/one2one/post.dart'
+    as _i19;
 
 class Endpoints extends _i1.EndpointDispatch {
   @override
@@ -85,43 +88,49 @@ class Endpoints extends _i1.EndpointDispatch {
           'employee',
           null,
         ),
-      'address': _i11.AddressEndpoint()
+      'post': _i11.PostEndpoint()
+        ..initialize(
+          server,
+          'post',
+          null,
+        ),
+      'address': _i12.AddressEndpoint()
         ..initialize(
           server,
           'address',
           null,
         ),
-      'user': _i12.UserEndpoint()
+      'user': _i13.UserEndpoint()
         ..initialize(
           server,
           'user',
           null,
         ),
-      'user2': _i13.User2Endpoint()
+      'user2': _i14.User2Endpoint()
         ..initialize(
           server,
           'user2',
           null,
         ),
-      'user3': _i14.User3Endpoint()
+      'user3': _i15.User3Endpoint()
         ..initialize(
           server,
           'user3',
           null,
         ),
-      'user4': _i15.User4Endpoint()
+      'user4': _i16.User4Endpoint()
         ..initialize(
           server,
           'user4',
           null,
         ),
-      'user5Address5': _i16.User5Address5Endpoint()
+      'user5Address5': _i17.User5Address5Endpoint()
         ..initialize(
           server,
           'user5Address5',
           null,
         ),
-      'greeting': _i17.GreetingEndpoint()
+      'greeting': _i18.GreetingEndpoint()
         ..initialize(
           server,
           'greeting',
@@ -758,6 +767,141 @@ class Endpoints extends _i1.EndpointDispatch {
         ),
       },
     );
+    connectors['post'] = _i1.EndpointConnector(
+      name: 'post',
+      endpoint: endpoints['post']!,
+      methodConnectors: {
+        'createPost': _i1.MethodConnector(
+          name: 'createPost',
+          params: {
+            'content': _i1.ParameterDescription(
+              name: 'content',
+              type: _i1.getType<String>(),
+              nullable: false,
+            )
+          },
+          call: (
+            _i1.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['post'] as _i11.PostEndpoint).createPost(
+            session,
+            params['content'],
+          ),
+        ),
+        'getPost': _i1.MethodConnector(
+          name: 'getPost',
+          params: {
+            'id': _i1.ParameterDescription(
+              name: 'id',
+              type: _i1.getType<int>(),
+              nullable: false,
+            )
+          },
+          call: (
+            _i1.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['post'] as _i11.PostEndpoint).getPost(
+            session,
+            params['id'],
+          ),
+        ),
+        'getAllPosts': _i1.MethodConnector(
+          name: 'getAllPosts',
+          params: {},
+          call: (
+            _i1.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['post'] as _i11.PostEndpoint).getAllPosts(session),
+        ),
+        'updatePost': _i1.MethodConnector(
+          name: 'updatePost',
+          params: {
+            'post': _i1.ParameterDescription(
+              name: 'post',
+              type: _i1.getType<_i19.Post>(),
+              nullable: false,
+            )
+          },
+          call: (
+            _i1.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['post'] as _i11.PostEndpoint).updatePost(
+            session,
+            params['post'],
+          ),
+        ),
+        'deletePost': _i1.MethodConnector(
+          name: 'deletePost',
+          params: {
+            'id': _i1.ParameterDescription(
+              name: 'id',
+              type: _i1.getType<int>(),
+              nullable: false,
+            )
+          },
+          call: (
+            _i1.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['post'] as _i11.PostEndpoint).deletePost(
+            session,
+            params['id'],
+          ),
+        ),
+        'setNext': _i1.MethodConnector(
+          name: 'setNext',
+          params: {
+            'currentId': _i1.ParameterDescription(
+              name: 'currentId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+            'nextId': _i1.ParameterDescription(
+              name: 'nextId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call: (
+            _i1.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['post'] as _i11.PostEndpoint).setNext(
+            session,
+            params['currentId'],
+            params['nextId'],
+          ),
+        ),
+        'setPrevious': _i1.MethodConnector(
+          name: 'setPrevious',
+          params: {
+            'currentId': _i1.ParameterDescription(
+              name: 'currentId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+            'previousId': _i1.ParameterDescription(
+              name: 'previousId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call: (
+            _i1.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['post'] as _i11.PostEndpoint).setPrevious(
+            session,
+            params['currentId'],
+            params['previousId'],
+          ),
+        ),
+      },
+    );
     connectors['address'] = _i1.EndpointConnector(
       name: 'address',
       endpoint: endpoints['address']!,
@@ -775,7 +919,7 @@ class Endpoints extends _i1.EndpointDispatch {
             _i1.Session session,
             Map<String, dynamic> params,
           ) async =>
-              (endpoints['address'] as _i11.AddressEndpoint).insert(
+              (endpoints['address'] as _i12.AddressEndpoint).insert(
             session,
             params['street'],
           ),
@@ -787,7 +931,7 @@ class Endpoints extends _i1.EndpointDispatch {
             _i1.Session session,
             Map<String, dynamic> params,
           ) async =>
-              (endpoints['address'] as _i11.AddressEndpoint).find(session),
+              (endpoints['address'] as _i12.AddressEndpoint).find(session),
         ),
         'delete': _i1.MethodConnector(
           name: 'delete',
@@ -802,7 +946,7 @@ class Endpoints extends _i1.EndpointDispatch {
             _i1.Session session,
             Map<String, dynamic> params,
           ) async =>
-              (endpoints['address'] as _i11.AddressEndpoint).delete(
+              (endpoints['address'] as _i12.AddressEndpoint).delete(
             session,
             params['addressId'],
           ),
@@ -826,7 +970,7 @@ class Endpoints extends _i1.EndpointDispatch {
             _i1.Session session,
             Map<String, dynamic> params,
           ) async =>
-              (endpoints['user'] as _i12.UserEndpoint).insert(
+              (endpoints['user'] as _i13.UserEndpoint).insert(
             session,
             params['addressId'],
           ),
@@ -844,7 +988,7 @@ class Endpoints extends _i1.EndpointDispatch {
             _i1.Session session,
             Map<String, dynamic> params,
           ) async =>
-              (endpoints['user'] as _i12.UserEndpoint).findByUserId(
+              (endpoints['user'] as _i13.UserEndpoint).findByUserId(
             session,
             params['userId'],
           ),
@@ -868,7 +1012,7 @@ class Endpoints extends _i1.EndpointDispatch {
             _i1.Session session,
             Map<String, dynamic> params,
           ) async =>
-              (endpoints['user2'] as _i13.User2Endpoint).insert(
+              (endpoints['user2'] as _i14.User2Endpoint).insert(
             session,
             params['addressId'],
           ),
@@ -886,7 +1030,7 @@ class Endpoints extends _i1.EndpointDispatch {
             _i1.Session session,
             Map<String, dynamic> params,
           ) async =>
-              (endpoints['user2'] as _i13.User2Endpoint).find(
+              (endpoints['user2'] as _i14.User2Endpoint).find(
             session,
             params['userId'],
           ),
@@ -904,7 +1048,7 @@ class Endpoints extends _i1.EndpointDispatch {
             _i1.Session session,
             Map<String, dynamic> params,
           ) async =>
-              (endpoints['user2'] as _i13.User2Endpoint)
+              (endpoints['user2'] as _i14.User2Endpoint)
                   .findByUserIdIncludeAddress(
             session,
             params['userId'],
@@ -929,7 +1073,7 @@ class Endpoints extends _i1.EndpointDispatch {
             _i1.Session session,
             Map<String, dynamic> params,
           ) async =>
-              (endpoints['user3'] as _i14.User3Endpoint).insert(
+              (endpoints['user3'] as _i15.User3Endpoint).insert(
             session,
             addressId: params['addressId'],
           ),
@@ -952,7 +1096,7 @@ class Endpoints extends _i1.EndpointDispatch {
             _i1.Session session,
             Map<String, dynamic> params,
           ) async =>
-              (endpoints['user3'] as _i14.User3Endpoint).updateUserAddress(
+              (endpoints['user3'] as _i15.User3Endpoint).updateUserAddress(
             session,
             params['userId'],
             params['addressId'],
@@ -971,7 +1115,7 @@ class Endpoints extends _i1.EndpointDispatch {
             _i1.Session session,
             Map<String, dynamic> params,
           ) async =>
-              (endpoints['user3'] as _i14.User3Endpoint)
+              (endpoints['user3'] as _i15.User3Endpoint)
                   .findByUserIdIncludeAddress(
             session,
             params['userId'],
@@ -990,7 +1134,7 @@ class Endpoints extends _i1.EndpointDispatch {
             _i1.Session session,
             Map<String, dynamic> params,
           ) async =>
-              (endpoints['user3'] as _i14.User3Endpoint).deleteUser3ById(
+              (endpoints['user3'] as _i15.User3Endpoint).deleteUser3ById(
             session,
             params['userId'],
           ),
@@ -1014,7 +1158,7 @@ class Endpoints extends _i1.EndpointDispatch {
             _i1.Session session,
             Map<String, dynamic> params,
           ) async =>
-              (endpoints['user4'] as _i15.User4Endpoint).insert(
+              (endpoints['user4'] as _i16.User4Endpoint).insert(
             session,
             params['customIdField'],
           ),
@@ -1032,7 +1176,7 @@ class Endpoints extends _i1.EndpointDispatch {
             _i1.Session session,
             Map<String, dynamic> params,
           ) async =>
-              (endpoints['user4'] as _i15.User4Endpoint).findUser4ById(
+              (endpoints['user4'] as _i16.User4Endpoint).findUser4ById(
             session,
             params['userId'],
           ),
@@ -1050,7 +1194,7 @@ class Endpoints extends _i1.EndpointDispatch {
             _i1.Session session,
             Map<String, dynamic> params,
           ) async =>
-              (endpoints['user4'] as _i15.User4Endpoint)
+              (endpoints['user4'] as _i16.User4Endpoint)
                   .findUser4ByIdIncludeAddress(
             session,
             params['userId'],
@@ -1069,7 +1213,7 @@ class Endpoints extends _i1.EndpointDispatch {
             _i1.Session session,
             Map<String, dynamic> params,
           ) async =>
-              (endpoints['user4'] as _i15.User4Endpoint).deleteUser4ById(
+              (endpoints['user4'] as _i16.User4Endpoint).deleteUser4ById(
             session,
             params['userId'],
           ),
@@ -1093,7 +1237,7 @@ class Endpoints extends _i1.EndpointDispatch {
             _i1.Session session,
             Map<String, dynamic> params,
           ) async =>
-              (endpoints['user5Address5'] as _i16.User5Address5Endpoint).insert(
+              (endpoints['user5Address5'] as _i17.User5Address5Endpoint).insert(
             session,
             params['addressId'],
           ),
@@ -1117,7 +1261,7 @@ class Endpoints extends _i1.EndpointDispatch {
             _i1.Session session,
             Map<String, dynamic> params,
           ) async =>
-              (endpoints['greeting'] as _i17.GreetingEndpoint).hello(
+              (endpoints['greeting'] as _i18.GreetingEndpoint).hello(
             session,
             params['name'],
           ),

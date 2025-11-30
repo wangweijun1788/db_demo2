@@ -42,6 +42,14 @@ company2:
 employee:
   - insert:
   - findAll:
+post:
+  - createPost:
+  - getPost:
+  - getAllPosts:
+  - updatePost:
+  - deletePost:
+  - setNext:
+  - setPrevious:
 address:
   - insert:
   - find:

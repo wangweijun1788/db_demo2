@@ -30,11 +30,13 @@ import 'package:db_demo2_server/src/generated/model/one2many/company2.dart'
     as _i11;
 import 'package:db_demo2_server/src/generated/model/one2many/employee.dart'
     as _i12;
-import 'package:db_demo2_server/src/generated/model/v1/address.dart' as _i13;
-import 'package:db_demo2_server/src/generated/model/v1/user.dart' as _i14;
-import 'package:db_demo2_server/src/generated/model/v3/user3.dart' as _i15;
-import 'package:db_demo2_server/src/generated/model/v4/user4.dart' as _i16;
-import 'package:db_demo2_server/src/generated/greeting.dart' as _i17;
+import 'package:db_demo2_server/src/generated/model/self_relation/one2one/post.dart'
+    as _i13;
+import 'package:db_demo2_server/src/generated/model/v1/address.dart' as _i14;
+import 'package:db_demo2_server/src/generated/model/v1/user.dart' as _i15;
+import 'package:db_demo2_server/src/generated/model/v3/user3.dart' as _i16;
+import 'package:db_demo2_server/src/generated/model/v4/user4.dart' as _i17;
+import 'package:db_demo2_server/src/generated/greeting.dart' as _i18;
 import 'package:db_demo2_server/src/generated/protocol.dart';
 import 'package:db_demo2_server/src/generated/endpoints.dart';
 export 'package:serverpod_test/serverpod_test_public_exports.dart';
@@ -139,6 +141,8 @@ class TestEndpoints {
 
   late final _EmployeeEndpoint employee;
 
+  late final _PostEndpoint post;
+
   late final _AddressEndpoint address;
 
   late final _UserEndpoint user;
@@ -194,6 +198,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     employee = _EmployeeEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    post = _PostEndpoint(
       endpoints,
       serializationManager,
     );
@@ -1340,6 +1348,226 @@ class _EmployeeEndpoint {
   }
 }
 
+class _PostEndpoint {
+  _PostEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _i2.EndpointDispatch _endpointDispatch;
+
+  final _i2.SerializationManager _serializationManager;
+
+  _i3.Future<_i13.Post> createPost(
+    _i1.TestSessionBuilder sessionBuilder,
+    String content,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+        endpoint: 'post',
+        method: 'createPost',
+      );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'post',
+          methodName: 'createPost',
+          parameters: _i1.testObjectToJson({'content': content}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue = await (_localCallContext.method.call(
+          _localUniqueSession,
+          _localCallContext.arguments,
+        ) as _i3.Future<_i13.Post>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<_i13.Post?> getPost(
+    _i1.TestSessionBuilder sessionBuilder,
+    int id,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+        endpoint: 'post',
+        method: 'getPost',
+      );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'post',
+          methodName: 'getPost',
+          parameters: _i1.testObjectToJson({'id': id}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue = await (_localCallContext.method.call(
+          _localUniqueSession,
+          _localCallContext.arguments,
+        ) as _i3.Future<_i13.Post?>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<List<_i13.Post>> getAllPosts(
+      _i1.TestSessionBuilder sessionBuilder) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+        endpoint: 'post',
+        method: 'getAllPosts',
+      );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'post',
+          methodName: 'getAllPosts',
+          parameters: _i1.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue = await (_localCallContext.method.call(
+          _localUniqueSession,
+          _localCallContext.arguments,
+        ) as _i3.Future<List<_i13.Post>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<_i13.Post> updatePost(
+    _i1.TestSessionBuilder sessionBuilder,
+    _i13.Post post,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+        endpoint: 'post',
+        method: 'updatePost',
+      );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'post',
+          methodName: 'updatePost',
+          parameters: _i1.testObjectToJson({'post': post}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue = await (_localCallContext.method.call(
+          _localUniqueSession,
+          _localCallContext.arguments,
+        ) as _i3.Future<_i13.Post>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<bool> deletePost(
+    _i1.TestSessionBuilder sessionBuilder,
+    int id,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+        endpoint: 'post',
+        method: 'deletePost',
+      );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'post',
+          methodName: 'deletePost',
+          parameters: _i1.testObjectToJson({'id': id}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue = await (_localCallContext.method.call(
+          _localUniqueSession,
+          _localCallContext.arguments,
+        ) as _i3.Future<bool>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<bool> setNext(
+    _i1.TestSessionBuilder sessionBuilder,
+    int currentId,
+    int nextId,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+        endpoint: 'post',
+        method: 'setNext',
+      );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'post',
+          methodName: 'setNext',
+          parameters: _i1.testObjectToJson({
+            'currentId': currentId,
+            'nextId': nextId,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue = await (_localCallContext.method.call(
+          _localUniqueSession,
+          _localCallContext.arguments,
+        ) as _i3.Future<bool>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<bool> setPrevious(
+    _i1.TestSessionBuilder sessionBuilder,
+    int currentId,
+    int previousId,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+        endpoint: 'post',
+        method: 'setPrevious',
+      );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'post',
+          methodName: 'setPrevious',
+          parameters: _i1.testObjectToJson({
+            'currentId': currentId,
+            'previousId': previousId,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue = await (_localCallContext.method.call(
+          _localUniqueSession,
+          _localCallContext.arguments,
+        ) as _i3.Future<bool>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
 class _AddressEndpoint {
   _AddressEndpoint(
     this._endpointDispatch,
@@ -1350,7 +1578,7 @@ class _AddressEndpoint {
 
   final _i2.SerializationManager _serializationManager;
 
-  _i3.Future<_i13.Address> insert(
+  _i3.Future<_i14.Address> insert(
     _i1.TestSessionBuilder sessionBuilder,
     String street,
   ) async {
@@ -1371,7 +1599,7 @@ class _AddressEndpoint {
         var _localReturnValue = await (_localCallContext.method.call(
           _localUniqueSession,
           _localCallContext.arguments,
-        ) as _i3.Future<_i13.Address>);
+        ) as _i3.Future<_i14.Address>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -1379,7 +1607,7 @@ class _AddressEndpoint {
     });
   }
 
-  _i3.Future<List<_i13.Address>> find(
+  _i3.Future<List<_i14.Address>> find(
       _i1.TestSessionBuilder sessionBuilder) async {
     return _i1.callAwaitableFunctionAndHandleExceptions(() async {
       var _localUniqueSession =
@@ -1398,7 +1626,7 @@ class _AddressEndpoint {
         var _localReturnValue = await (_localCallContext.method.call(
           _localUniqueSession,
           _localCallContext.arguments,
-        ) as _i3.Future<List<_i13.Address>>);
+        ) as _i3.Future<List<_i14.Address>>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -1406,7 +1634,7 @@ class _AddressEndpoint {
     });
   }
 
-  _i3.Future<_i13.Address> delete(
+  _i3.Future<_i14.Address> delete(
     _i1.TestSessionBuilder sessionBuilder,
     int addressId,
   ) async {
@@ -1427,7 +1655,7 @@ class _AddressEndpoint {
         var _localReturnValue = await (_localCallContext.method.call(
           _localUniqueSession,
           _localCallContext.arguments,
-        ) as _i3.Future<_i13.Address>);
+        ) as _i3.Future<_i14.Address>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -1446,7 +1674,7 @@ class _UserEndpoint {
 
   final _i2.SerializationManager _serializationManager;
 
-  _i3.Future<_i14.User> insert(
+  _i3.Future<_i15.User> insert(
     _i1.TestSessionBuilder sessionBuilder,
     int addressId,
   ) async {
@@ -1467,7 +1695,7 @@ class _UserEndpoint {
         var _localReturnValue = await (_localCallContext.method.call(
           _localUniqueSession,
           _localCallContext.arguments,
-        ) as _i3.Future<_i14.User>);
+        ) as _i3.Future<_i15.User>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -1475,7 +1703,7 @@ class _UserEndpoint {
     });
   }
 
-  _i3.Future<_i14.User?> findByUserId(
+  _i3.Future<_i15.User?> findByUserId(
     _i1.TestSessionBuilder sessionBuilder,
     int userId,
   ) async {
@@ -1496,7 +1724,7 @@ class _UserEndpoint {
         var _localReturnValue = await (_localCallContext.method.call(
           _localUniqueSession,
           _localCallContext.arguments,
-        ) as _i3.Future<_i14.User?>);
+        ) as _i3.Future<_i15.User?>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -1613,7 +1841,7 @@ class _User3Endpoint {
 
   final _i2.SerializationManager _serializationManager;
 
-  _i3.Future<_i15.User3> insert(
+  _i3.Future<_i16.User3> insert(
     _i1.TestSessionBuilder sessionBuilder, {
     int? addressId,
   }) async {
@@ -1634,7 +1862,7 @@ class _User3Endpoint {
         var _localReturnValue = await (_localCallContext.method.call(
           _localUniqueSession,
           _localCallContext.arguments,
-        ) as _i3.Future<_i15.User3>);
+        ) as _i3.Future<_i16.User3>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -1642,7 +1870,7 @@ class _User3Endpoint {
     });
   }
 
-  _i3.Future<_i15.User3?> updateUserAddress(
+  _i3.Future<_i16.User3?> updateUserAddress(
     _i1.TestSessionBuilder sessionBuilder,
     int userId,
     int addressId,
@@ -1667,7 +1895,7 @@ class _User3Endpoint {
         var _localReturnValue = await (_localCallContext.method.call(
           _localUniqueSession,
           _localCallContext.arguments,
-        ) as _i3.Future<_i15.User3?>);
+        ) as _i3.Future<_i16.User3?>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -1675,7 +1903,7 @@ class _User3Endpoint {
     });
   }
 
-  _i3.Future<_i15.User3?> findByUserIdIncludeAddress(
+  _i3.Future<_i16.User3?> findByUserIdIncludeAddress(
     _i1.TestSessionBuilder sessionBuilder,
     int userId,
   ) async {
@@ -1696,7 +1924,7 @@ class _User3Endpoint {
         var _localReturnValue = await (_localCallContext.method.call(
           _localUniqueSession,
           _localCallContext.arguments,
-        ) as _i3.Future<_i15.User3?>);
+        ) as _i3.Future<_i16.User3?>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -1704,7 +1932,7 @@ class _User3Endpoint {
     });
   }
 
-  _i3.Future<_i15.User3?> deleteUser3ById(
+  _i3.Future<_i16.User3?> deleteUser3ById(
     _i1.TestSessionBuilder sessionBuilder,
     int userId,
   ) async {
@@ -1725,7 +1953,7 @@ class _User3Endpoint {
         var _localReturnValue = await (_localCallContext.method.call(
           _localUniqueSession,
           _localCallContext.arguments,
-        ) as _i3.Future<_i15.User3?>);
+        ) as _i3.Future<_i16.User3?>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -1744,7 +1972,7 @@ class _User4Endpoint {
 
   final _i2.SerializationManager _serializationManager;
 
-  _i3.Future<_i16.User4> insert(
+  _i3.Future<_i17.User4> insert(
     _i1.TestSessionBuilder sessionBuilder,
     int customIdField,
   ) async {
@@ -1765,7 +1993,7 @@ class _User4Endpoint {
         var _localReturnValue = await (_localCallContext.method.call(
           _localUniqueSession,
           _localCallContext.arguments,
-        ) as _i3.Future<_i16.User4>);
+        ) as _i3.Future<_i17.User4>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -1773,7 +2001,7 @@ class _User4Endpoint {
     });
   }
 
-  _i3.Future<_i16.User4?> findUser4ById(
+  _i3.Future<_i17.User4?> findUser4ById(
     _i1.TestSessionBuilder sessionBuilder,
     int userId,
   ) async {
@@ -1794,7 +2022,7 @@ class _User4Endpoint {
         var _localReturnValue = await (_localCallContext.method.call(
           _localUniqueSession,
           _localCallContext.arguments,
-        ) as _i3.Future<_i16.User4?>);
+        ) as _i3.Future<_i17.User4?>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -1802,7 +2030,7 @@ class _User4Endpoint {
     });
   }
 
-  _i3.Future<_i16.User4?> findUser4ByIdIncludeAddress(
+  _i3.Future<_i17.User4?> findUser4ByIdIncludeAddress(
     _i1.TestSessionBuilder sessionBuilder,
     int userId,
   ) async {
@@ -1823,7 +2051,7 @@ class _User4Endpoint {
         var _localReturnValue = await (_localCallContext.method.call(
           _localUniqueSession,
           _localCallContext.arguments,
-        ) as _i3.Future<_i16.User4?>);
+        ) as _i3.Future<_i17.User4?>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -1831,7 +2059,7 @@ class _User4Endpoint {
     });
   }
 
-  _i3.Future<_i16.User4?> deleteUser4ById(
+  _i3.Future<_i17.User4?> deleteUser4ById(
     _i1.TestSessionBuilder sessionBuilder,
     int userId,
   ) async {
@@ -1852,7 +2080,7 @@ class _User4Endpoint {
         var _localReturnValue = await (_localCallContext.method.call(
           _localUniqueSession,
           _localCallContext.arguments,
-        ) as _i3.Future<_i16.User4?>);
+        ) as _i3.Future<_i17.User4?>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -1911,7 +2139,7 @@ class _GreetingEndpoint {
 
   final _i2.SerializationManager _serializationManager;
 
-  _i3.Future<_i17.Greeting> hello(
+  _i3.Future<_i18.Greeting> hello(
     _i1.TestSessionBuilder sessionBuilder,
     String name,
   ) async {
@@ -1932,7 +2160,7 @@ class _GreetingEndpoint {
         var _localReturnValue = await (_localCallContext.method.call(
           _localUniqueSession,
           _localCallContext.arguments,
-        ) as _i3.Future<_i17.Greeting>);
+        ) as _i3.Future<_i18.Greeting>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
